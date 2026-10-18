@@ -1,0 +1,38 @@
+@use "mixins" as *;
+
+.header {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+
+  @include bp(lg) {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    column-gap: var(--space-7);
+    align-items: baseline;
+  }
+}
+
+.label {
+  @include mono-label;
+
+  @include bp(lg) {
+    grid-row: span 2;
+  }
+}
+
+.index {
+  color: var(--signal);
+}
+
+.title {
+  @include display(var(--fs-h2));
+}
+
+.intro {
+  max-width: 44rem;
+  color: var(--chrome);
+
+  @include bp(lg) {
+    grid-column: 2;
+  }
+}

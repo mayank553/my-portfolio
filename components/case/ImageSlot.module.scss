@@ -1,0 +1,50 @@
+@use "mixins" as *;
+
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  max-width: 48rem;
+  padding: var(--space-5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgb(255 255 255 / 0.015) 14px 15px),
+    var(--plate);
+}
+
+.label {
+  @include mono-label(var(--fs-mono-sm), var(--warn));
+  max-width: 32ch;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.tag {
+  @include mono-label(0.625rem);
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+}
+
+// AdalatTrack's own palette, used only inside its product frames
+.adalattrack {
+  border-color: #b58e4f;
+  background:
+    linear-gradient(180deg, rgb(26 39 68 / 0.06), transparent),
+    #f4efe4;
+
+  .label {
+    color: #1a2744;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.9375rem;
+  }
+
+  .tag {
+    color: #8a6a35;
+  }
+}

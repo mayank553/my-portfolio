@@ -1,0 +1,20 @@
+@use "mixins" as *;
+
+.box {
+  position: relative;
+  padding: var(--space-4) var(--space-5);
+  background: linear-gradient(90deg, rgb(var(--signal-rgb) / 0.07), transparent 70%), var(--plate);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--signal);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.label {
+  @include mono-label(var(--fs-mono-sm), var(--signal-text));
+  margin-bottom: var(--space-2);
+}
+
+.text {
+  color: var(--fg);
+  max-width: var(--measure);
+}

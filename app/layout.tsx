@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, JetBrains_Mono, Michroma } from "next/font/google";
 import { meta } from "@/content/site";
 import Nav from "@/components/layout/Nav";
-import Footer from "@/components/layout/Footer";
-import "@/styles/globals.scss";
+import Footer from "@/components/layout/Footer";import "@/styles/globals.scss";
 
 const michroma = Michroma({
   weight: "400",

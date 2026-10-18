@@ -1,0 +1,75 @@
+@use "mixins" as *;
+
+.header {
+  background:
+    radial-gradient(50% 80% at 85% 0%, rgb(var(--signal-rgb) / 0.08), transparent 70%),
+    linear-gradient(180deg, #0d0d10, var(--void));
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.back {
+  @include mono-label(var(--fs-mono), var(--chrome));
+  display: inline-flex;
+  gap: var(--space-2);
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+
+  &:hover {
+    color: var(--fg);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.index {
+  @include mono-label(var(--fs-mono), var(--signal-text));
+}
+
+.title {
+  // Michroma is very wide: "ADALATTRACK" must fit 360px
+  @include display(clamp(1.625rem, 0.4rem + 6vw, 4.5rem));
+  @include chrome-text;
+  padding-bottom: 0.04em;
+}
+
+.hook {
+  max-width: 44rem;
+  font-size: var(--fs-lede);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.meta {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+
+  @include bp(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  dt {
+    @include mono-label(var(--fs-mono-sm));
+    margin-bottom: 0.25rem;
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--fs-small);
+    color: var(--chrome);
+  }
+}

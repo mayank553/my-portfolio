@@ -1,0 +1,11 @@
+@use "mixins" as *;
+
+.slot {
+  @include mono-label(var(--fs-mono-sm), var(--warn));
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border: 1px dashed rgb(233 162 59 / 0.5);
+  border-radius: var(--r-xs);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}

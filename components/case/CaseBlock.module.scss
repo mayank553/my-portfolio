@@ -1,0 +1,98 @@
+@use "mixins" as *;
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--line);
+
+  @include bp(lg) {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    column-gap: var(--space-7);
+  }
+}
+
+.rail {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.index {
+  @include mono-label(var(--fs-mono), var(--signal-text));
+}
+
+.title {
+  @include mono-label(var(--fs-mono-lg), var(--fg));
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-5);
+  min-width: 0;
+
+  p {
+    max-width: var(--measure);
+    color: var(--chrome);
+  }
+}
+
+// shared bits used inside blocks
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+
+  @include bp(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+
+  h3 {
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    color: var(--fg);
+  }
+}
+
+.note {
+  @include mono-label(var(--fs-mono-sm));
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.persona {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--plate);
+  max-width: 44rem;
+
+  h3 {
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    color: var(--fg);
+  }
+}
+
+.personaTag {
+  @include mono-label(var(--fs-mono-sm), var(--warn));
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.1rem;
+  max-width: var(--measure);
+  color: var(--fg);
+}

@@ -21,11 +21,12 @@ for (const width of widths) {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto(base + path, { waitUntil: "networkidle" });
-  // let reveals and the visor sweep settle, then reveal everything for the capture
+  // wait for hydration, then scroll through so every reveal fires once
+  await page.waitForTimeout(1200);
   await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+    for (let y = 0; y < document.body.scrollHeight; y += 400) {
       window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 60));
+      await new Promise((r) => setTimeout(r, 120));
     }
     window.scrollTo(0, 0);
   });

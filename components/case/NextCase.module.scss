@@ -1,0 +1,41 @@
+@use "mixins" as *;
+
+.next {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--line);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    height: 1px;
+    width: 100%;
+    background: var(--signal);
+    box-shadow: var(--glow-sm);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    transform: scaleX(1);
+  }
+}
+
+.label {
+  @include mono-label(var(--fs-mono), var(--signal-text));
+}
+
+.title {
+  @include display(var(--fs-h2));
+}
+
+.hook {
+  max-width: 44rem;
+  color: var(--chrome);
+}
