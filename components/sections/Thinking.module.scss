@@ -1,0 +1,71 @@
+@use "mixins" as *;
+
+.thinking {
+  @include container;
+  padding-block: var(--section-y);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+
+  @include bp(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  figure {
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+}
+
+.context {
+  @include mono-label(var(--fs-mono-sm));
+}
+
+.quote {
+  margin: 0;
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  color: var(--fg);
+
+  p::before {
+    content: "“";
+    color: var(--signal);
+    margin-right: 0.05em;
+  }
+
+  p::after {
+    content: "”";
+    color: var(--signal);
+    margin-left: 0.05em;
+  }
+}
+
+.stat {
+  @include mono-label(var(--fs-mono-sm));
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+
+  strong {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    color: var(--fg);
+    margin-right: var(--space-2);
+  }
+}

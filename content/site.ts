@@ -483,6 +483,7 @@ export const getCase = (slug: string) => cases.find((c) => c.slug === slug);
 // ---------------------------------------------------------------- pattern
 
 export const pattern = {
+  index: "02",
   label: "The pattern",
   lead: "A system makes a promise. When it breaks,",
   accent: "the person relying on it pays.",
@@ -588,7 +589,7 @@ export const thinking = {
     },
     {
       context: "On PM job descriptions",
-      text: "“Must be comfortable with ambiguity.” Translation: we have no roadmap, no PRD, and no idea what we're building. Good luck.",
+      text: "‘Must be comfortable with ambiguity.’ Translation: we have no roadmap, no PRD, and no idea what we're building. Good luck.",
       stat: { value: "17.9K", label: "impressions on a comment" },
     },
     {

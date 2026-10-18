@@ -1,0 +1,94 @@
+@use "mixins" as *;
+
+.contact {
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(50% 60% at 15% 100%, rgb(var(--signal-rgb) / 0.08), transparent 70%),
+    var(--void);
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block: var(--section-y);
+}
+
+.label {
+  @include mono-label;
+}
+
+.index {
+  color: var(--signal-text);
+}
+
+.headline {
+  @include display(clamp(1.75rem, 0.6rem + 4.6vw, 4.75rem));
+  line-height: 1.12;
+  max-width: 16em;
+}
+
+.accent {
+  color: var(--signal);
+  text-shadow: 0 0 24px rgb(var(--signal-rgb) / 0.4);
+}
+
+.line {
+  max-width: 40rem;
+  font-size: var(--fs-lede);
+  color: var(--chrome);
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+
+  @include bp(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cell {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.cellLabel {
+  @include mono-label(var(--fs-mono-sm));
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.value {
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-weight: 500;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.copy,
+.action {
+  @include mono-label(var(--fs-mono), var(--fg));
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xs);
+  transition: border-color var(--dur-fast) linear;
+
+  &:hover {
+    border-color: var(--chrome);
+  }
+}
