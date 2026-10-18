@@ -116,7 +116,8 @@
 
     @include motion-ok {
       &::after {
-        animation: visor-sweep var(--dur-sweep) var(--ease-inout) $delay 1 both;
+        // --intro-delay is set on html.intro-run so the sweep waits for the loader
+        animation: visor-sweep var(--dur-sweep) var(--ease-inout) calc(#{$delay} + var(--intro-delay, 0s)) 1 both;
       }
     }
   }

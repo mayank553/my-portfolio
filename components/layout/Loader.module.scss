@@ -1,0 +1,77 @@
+@use "mixins" as *;
+
+// hidden unless html.intro (set by the boot script on a first visit with motion allowed)
+.loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  place-items: center;
+  background: var(--void);
+
+  // CSS ends the intro by itself at 1.2s after first paint, even if JS is slow;
+  // JS only removes the classes afterwards (and on skip)
+  :global(html.intro) & {
+    display: grid;
+    animation: loader-out 0.2s linear 1s 1 both;
+  }
+
+  :global(html.intro-out) & {
+    opacity: 0;
+    transition: opacity 0.2s linear;
+  }
+}
+
+.words {
+  @include mono-label(var(--fs-mono-lg), var(--fg));
+  position: relative;
+  height: 1.4em;
+  letter-spacing: 0.3em;
+
+  // each word is visible only while its own animation runs (no fill), so they flash in turn
+  span {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    opacity: 0;
+    animation: word 0.28s linear calc(var(--i) * 0.28s) 1;
+  }
+
+  // the last word holds until the overlay fades
+  span:last-child {
+    color: var(--signal);
+    animation-fill-mode: forwards;
+  }
+}
+
+// the visor band draws across the screen
+.band {
+  @include visor-band(2px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 2.5rem);
+  transform: scaleX(0);
+  animation: draw 0.45s var(--ease-inout) 0.7s 1 both;
+}
+
+@keyframes word {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes draw {
+  to {
+    transform: scaleX(1);
+  }
+}

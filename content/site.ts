@@ -35,6 +35,62 @@ export const footer = {
   hint: "Press / to jump anywhere",
 };
 
+// ---------------------------------------------------------------- command palette
+
+export type CommandId =
+  | "work"
+  | "adalattrack"
+  | "makemytrip"
+  | "scenesense"
+  | "suretyplus"
+  | "1mg"
+  | "experience"
+  | "thinking"
+  | "contact"
+  | "email"
+  | "resume"
+  | "bw"
+  | "top";
+
+export const palette = {
+  placeholder: "Type a command…",
+  empty: "No match. Try work, email or bw.",
+  groups: [
+    {
+      heading: "Jump to",
+      items: [
+        { id: "work", label: "work", hint: "Five problems, one pattern" },
+        { id: "experience", label: "experience", hint: "Where I've done it" },
+        { id: "thinking", label: "thinking", hint: "In my own words" },
+        { id: "contact", label: "contact", hint: "Have a problem worth scoping?" },
+        { id: "top", label: "top", hint: "Back to the start" },
+      ],
+    },
+    {
+      heading: "Cases",
+      items: [
+        { id: "adalattrack", label: "adalattrack", hint: "Shipped · court date reminders" },
+        { id: "makemytrip", label: "makemytrip", hint: "Product improvement · refunds and buses" },
+        { id: "scenesense", label: "scenesense", hint: "Product improvement · scene search", keywords: ["netflix"] },
+        { id: "suretyplus", label: "suretyplus", hint: "Concept · warranty locker", keywords: ["surety", "warranty"] },
+        { id: "1mg", label: "1mg", hint: "Teardown · Tata 1mg", keywords: ["tata", "health"] },
+      ],
+    },
+    {
+      heading: "Do",
+      items: [
+        { id: "email", label: "email", hint: "Copy mbhardwaj2323@gmail.com" },
+        { id: "resume", label: "resume", hint: "Open the PDF", keywords: ["cv", "résumé"] },
+        { id: "bw", label: "bw", hint: "Signal off: pure chrome. Again to undo.", keywords: ["mono", "black", "white"] },
+      ],
+    },
+  ] as { heading: string; items: { id: CommandId; label: string; hint: string; keywords?: string[] }[] }[],
+  bwOn: "Signal off. Type bw again to bring it back.",
+  bwOff: "Signal back on.",
+};
+
+export const loader = { words: ["Loading", "Scoping", "Shipping"] };
+
 // ---------------------------------------------------------------- hero
 
 export const hero = {

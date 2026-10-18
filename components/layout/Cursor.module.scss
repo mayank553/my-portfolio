@@ -1,0 +1,42 @@
+@use "mixins" as *;
+
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur) linear;
+
+  &[data-visible="true"] {
+    opacity: 1;
+  }
+
+  span {
+    position: absolute;
+    left: -14px;
+    top: -14px;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgb(238 239 242 / 0.45);
+    border-radius: 50%;
+    transition:
+      transform var(--dur) var(--ease-out),
+      border-color var(--dur) linear;
+  }
+
+  &[data-hover="true"] span {
+    transform: scale(1.6);
+    border-color: var(--signal);
+  }
+
+  // touch and reduced motion: never shown
+  @media (hover: none), (pointer: coarse) {
+    display: none;
+  }
+
+  @include reduced-motion {
+    display: none;
+  }
+}

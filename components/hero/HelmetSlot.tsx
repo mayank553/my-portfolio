@@ -91,7 +91,8 @@ export default function HelmetSlot({ className }: { className?: string }) {
       />
       {mount3D && (
         <div className={[styles.canvas, ready && styles.shown].filter(Boolean).join(" ")}>
-          <HelmetScene active={active} scroll={scroll} signal={signal} onReady={() => setReady(true)} />
+          {/* remount on `bw`: rebuilds reflections in the new colour and keeps the canvas transparent */}
+          <HelmetScene key={signal} active={active} scroll={scroll} signal={signal} onReady={() => setReady(true)} />
         </div>
       )}
     </div>

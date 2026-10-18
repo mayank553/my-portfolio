@@ -16,8 +16,11 @@
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
+// bloom spreads to the canvas edge; fade the edges so it can never end in a hard box
 .canvas {
   opacity: 0;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
 }
 
 .shown {

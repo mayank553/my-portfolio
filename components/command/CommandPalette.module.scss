@@ -1,0 +1,145 @@
+@use "mixins" as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-palette);
+  background: rgb(5 5 7 / 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  @include motion-ok {
+    animation: fade var(--dur) var(--ease-out);
+  }
+}
+
+.content {
+  position: fixed;
+  z-index: calc(var(--z-palette) + 1);
+  top: max(12vh, calc(env(safe-area-inset-top, 0px) + var(--space-5)));
+  left: 50%;
+  width: min(36rem, calc(100vw - var(--gutter-l) - var(--gutter-r)));
+  transform: translateX(-50%);
+
+  @include motion-ok {
+    animation: rise var(--dur) var(--ease-out);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.palette {
+  background: var(--plate);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+
+  // the visor band across the top of the terminal
+  &::before {
+    @include visor-band(1px);
+    content: "";
+  }
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.prompt {
+  font-family: var(--font-mono);
+  color: var(--signal);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--fg);
+
+  &::placeholder {
+    color: var(--mute);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.esc {
+  @include mono-label(0.625rem, var(--mute));
+}
+
+.list {
+  max-height: min(60vh, 26rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-2);
+}
+
+.group {
+  [cmdk-group-heading] {
+    @include mono-label(0.625rem);
+    padding: var(--space-3) var(--space-3) var(--space-2);
+  }
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--r-xs);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+
+  &[data-selected="true"] {
+    background: #18181d;
+    border-left-color: var(--signal);
+  }
+}
+
+.cmd {
+  flex: none;
+  min-width: 7.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--fg);
+}
+
+.hint {
+  font-size: var(--fs-small);
+  color: var(--chrome);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  padding: var(--space-5) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--chrome);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}

@@ -47,7 +47,7 @@ export default function HelmetScene({ active, scroll, signal, still, onReady }: 
       <Helmet scroll={scroll} signal={signal} still={still} />
 
       <EffectComposer multisampling={4}>
-        <Bloom mipmapBlur intensity={1.1} luminanceThreshold={0.85} luminanceSmoothing={0.2} radius={0.75} />
+        <Bloom mipmapBlur intensity={1} luminanceThreshold={0.85} luminanceSmoothing={0.2} radius={0.55} />
       </EffectComposer>
     </Canvas>
   );

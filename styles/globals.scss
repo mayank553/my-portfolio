@@ -43,6 +43,11 @@ body {
   @include container;
 }
 
+// first-visit intro: hold the hero sweep until the loader has gone
+html.intro-run {
+  --intro-delay: 1.1s;
+}
+
 // Reveal: hidden only when JS is running (html.js) and motion is allowed,
 // so content is always readable without JS.
 @include motion-ok {

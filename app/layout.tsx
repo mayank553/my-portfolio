@@ -3,7 +3,11 @@ import { Hanken_Grotesk, JetBrains_Mono, Michroma } from "next/font/google";
 import { meta } from "@/content/site";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
-import Toast from "@/components/layout/Toast";import "@/styles/globals.scss";
+import Toast from "@/components/layout/Toast";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import Cursor from "@/components/layout/Cursor";
+import Loader from "@/components/layout/Loader";
+import CommandPalette from "@/components/command/CommandPalette";import "@/styles/globals.scss";
 
 const michroma = Michroma({
   weight: "400",
@@ -49,8 +53,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Runs before paint: marks JS as available so reveal styles only apply when they can resolve.
-const bootScript = `document.documentElement.classList.add('js');try{if(localStorage.getItem('signal')==='off')document.documentElement.dataset.signal='off'}catch(e){}`;
+// Runs before paint: marks JS as available (reveal styles only apply then), restores `bw`,
+// and decides whether the first-visit intro runs (`intro-run` stays, to delay the hero sweep).
+const bootScript = `(function(){var r=document.documentElement;r.classList.add('js');try{if(localStorage.getItem('signal')==='off')r.dataset.signal='off';if(!localStorage.getItem('intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro','intro-run')}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -70,6 +75,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Toast />
+        <CommandPalette />
+        <SmoothScroll />
+        <Cursor />
+        <Loader />
       </body>
     </html>
   );
