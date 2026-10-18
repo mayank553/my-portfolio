@@ -1,0 +1,33 @@
+@use "mixins" as *;
+
+.tag {
+  @include mono-label(0.625rem, var(--chrome));
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--space-2) var(--space-3);
+  border-left: 1px solid rgb(var(--signal-rgb) / 0.7);
+  background: linear-gradient(90deg, rgb(9 9 11 / 0.7), rgb(9 9 11 / 0.2));
+  letter-spacing: 0.12em;
+
+  @include bp(md) {
+    font-size: var(--fs-mono-sm);
+  }
+}
+
+.end {
+  align-items: flex-end;
+  text-align: right;
+  border-left: 0;
+  border-right: 1px solid var(--line-strong);
+  background: linear-gradient(270deg, rgb(9 9 11 / 0.7), rgb(9 9 11 / 0.2));
+}
+
+.primary {
+  color: var(--fg);
+}
+
+.barcode {
+  @include barcode(5.5rem, 0.75rem);
+  margin-top: var(--space-2);
+}

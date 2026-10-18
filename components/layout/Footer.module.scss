@@ -1,0 +1,16 @@
+@use "mixins" as *;
+
+.footer {
+  @include hairline(top);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.inner {
+  @include container;
+  @include mono-label(var(--fs-mono-sm));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-6);
+}

@@ -1,0 +1,175 @@
+@use "sass:map";
+@use "tokens" as t;
+
+// ---- breakpoints (mobile first) ----
+@mixin bp($key) {
+  @media (min-width: map.get(t.$breakpoints, $key)) {
+    @content;
+  }
+}
+
+@mixin bp-down($key) {
+  @media (max-width: (map.get(t.$breakpoints, $key) - 0.02px)) {
+    @content;
+  }
+}
+
+// ---- motion ----
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// ---- layout ----
+@mixin container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter-l) + var(--gutter-r));
+  margin-inline: auto;
+  padding-inline: var(--gutter-l) var(--gutter-r);
+}
+
+// ---- type ----
+@mixin mono-label($size: var(--fs-mono), $color: var(--mute)) {
+  font-family: var(--font-mono);
+  font-size: $size;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: $color;
+}
+
+@mixin display($size: var(--fs-display)) {
+  font-family: var(--font-display);
+  font-size: $size;
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+// vertical chrome fill, as on the poster headline
+@mixin chrome-text {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe1e6 38%, #9a9da7 72%, var(--chrome-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// ---- interaction ----
+@mixin focus-ring {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+@mixin hairline($side: bottom) {
+  border-#{$side}: 1px solid var(--line);
+}
+
+// ---- signature: the visor band ----
+// Thin horizontal light line: transparent → signal → hot centre → signal → transparent,
+// with a red bloom. `$sweep` adds a single highlight pass on load (motion only).
+// Modules that use `$sweep: true` must also `@include visor-keyframes;` at root.
+@mixin visor-band($height: 2px, $sweep: false, $delay: 0.4s) {
+  position: relative;
+  display: block;
+  height: $height;
+  border-radius: var(--r-pill);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(var(--signal-rgb) / 0.35) 12%,
+    var(--signal) 32%,
+    var(--signal-hot) 50%,
+    var(--signal) 68%,
+    rgb(var(--signal-rgb) / 0.35) 88%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 10px 0 rgb(var(--signal-rgb) / 0.55),
+    0 0 36px 3px rgb(var(--signal-rgb) / 0.25);
+
+  @if $sweep {
+    overflow: visible;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -2px 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, transparent 0 42%, rgb(255 255 255 / 0.95) 50%, transparent 58% 100%);
+      background-size: 260% 100%;
+      background-position: 90% 0;
+      mix-blend-mode: screen;
+      filter: blur(0.5px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @include motion-ok {
+      &::after {
+        animation: visor-sweep var(--dur-sweep) var(--ease-inout) $delay 1 both;
+      }
+    }
+  }
+}
+
+@mixin visor-keyframes {
+  @keyframes visor-sweep {
+    // with a 260% background, 90% → 10% moves the highlight from just off the
+    // left edge to just off the right, so the whole 2.5s is on screen
+    0% {
+      background-position: 90% 0;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      background-position: 10% 0;
+      opacity: 0;
+    }
+  }
+}
+
+// CSS barcode for microtext tags
+@mixin barcode($width: 6rem, $height: 0.875rem, $color: var(--chrome)) {
+  display: block;
+  width: $width;
+  height: $height;
+  background: repeating-linear-gradient(
+    90deg,
+    $color 0 1px,
+    transparent 1px 3px,
+    $color 3px 5px,
+    transparent 5px 6px,
+    $color 6px 7px,
+    transparent 7px 10px,
+    $color 10px 13px,
+    transparent 13px 14px
+  );
+  opacity: 0.8;
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

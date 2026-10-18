@@ -1,0 +1,70 @@
+@use "tokens";
+@use "reset";
+@use "typography";
+@use "mixins" as *;
+
+html {
+  background: var(--void);
+  color-scheme: dark;
+  scroll-padding-top: calc(var(--nav-h) + var(--space-4));
+}
+
+body {
+  background: var(--void);
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgb(var(--signal-rgb) / 0.85);
+  color: #0b0b0d;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+.skip-link {
+  @include mono-label(var(--fs-mono), var(--fg));
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-loader);
+  padding: var(--space-2) var(--space-3);
+  background: var(--plate);
+  border: 1px solid var(--signal);
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+.container {
+  @include container;
+}
+
+// Reveal: hidden only when JS is running (html.js) and motion is allowed,
+// so content is always readable without JS.
+@include motion-ok {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--reveal-i, 0) * var(--stagger));
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@include reduced-motion {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
