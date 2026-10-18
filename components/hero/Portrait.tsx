@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { hero } from "@/content/site";
+import HelmetSlot from "./HelmetSlot";
 import MicroTag from "./MicroTag";
 import styles from "./Portrait.module.scss";
 
@@ -7,7 +8,8 @@ export default function Portrait({ className }: { className?: string }) {
   return (
     <div className={[styles.visual, className].filter(Boolean).join(" ")}>
       <div className={styles.halo} aria-hidden="true" />
-      {/* Phase (d): HelmetSlot mounts here, behind the portrait */}
+      {/* sits below the figure in stacking order, so it can never cover his face */}
+      <HelmetSlot className={styles.helmet} />
       <div className={styles.figure}>
         <Image
           src="/portrait.webp"

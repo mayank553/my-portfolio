@@ -43,16 +43,39 @@ $pad-t: 8%;
     drop-shadow(5px 0 14px rgb(185 188 198 / 0.16));
 }
 
-// Tags sit in the empty space left of his head and over the dark sleeve,
-// never over the face or the white cuffs.
-.tagUnit {
+// Helmet: to the left of his head, behind the figure. On desktop it spills into
+// the empty space between the headline and the portrait.
+.helmet {
   position: absolute;
-  top: 17%;
+  z-index: 0;
+  top: 3%;
+  left: -14%;
+  width: 52%;
+
+  @include bp(lg) {
+    top: 1%;
+    left: -46%;
+    width: 74%;
+  }
+}
+
+.figure {
+  z-index: 1;
+}
+
+// Tags sit over the dark sleeve and the empty space beside him,
+// never over the face or the white cuffs.
+.tagUnit,
+.tagCerts {
+  position: absolute;
+  z-index: 2;
   left: 0;
 }
 
+.tagUnit {
+  bottom: 40%;
+}
+
 .tagCerts {
-  position: absolute;
-  left: 0;
   bottom: 22%;
 }
