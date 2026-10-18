@@ -1,6 +1,7 @@
 "use client";
 
 import { Command } from "cmdk";
+import { MotionConfig, motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { palette, person, type CommandId } from "@/content/site";
@@ -24,10 +25,11 @@ function isTyping(el: EventTarget | null) {
   return !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 }
 
-/** "Press /" terminal: `/` or Ctrl/⌘+K opens it; arrows, Enter, Esc. */
-export default function CommandPalette() {
-  const [open, setOpen] = useState(false);
+/** "Press /" terminal: `/` or Ctrl/⌘+K opens it; arrows, Enter, Esc. Loaded lazily by PaletteHost. */
+export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState("");
   const router = useRouter();
   const pathname = usePathname();
 
@@ -93,6 +95,8 @@ export default function CommandPalette() {
       }}
       label="Command palette"
       loop
+      value={selected}
+      onValueChange={setSelected}
       overlayClassName={styles.overlay}
       contentClassName={styles.content}
       className={styles.palette}
@@ -109,25 +113,36 @@ export default function CommandPalette() {
         />
         <kbd className={styles.esc}>Esc</kbd>
       </div>
-      <Command.List className={styles.list} data-lenis-prevent>
-        <Command.Empty className={styles.empty}>{palette.empty}</Command.Empty>
-        {palette.groups.map((g) => (
-          <Command.Group key={g.heading} heading={g.heading} className={styles.group}>
-            {g.items.map((item) => (
-              <Command.Item
-                key={item.id}
-                value={item.id}
-                keywords={item.keywords}
-                onSelect={() => run(item.id)}
-                className={styles.item}
-              >
-                <span className={styles.cmd}>{item.label}</span>
-                <span className={styles.hint}>{item.hint}</span>
-              </Command.Item>
-            ))}
-          </Command.Group>
-        ))}
-      </Command.List>
+      <MotionConfig reducedMotion="user">
+        <Command.List className={styles.list} data-lenis-prevent>
+          <Command.Empty className={styles.empty}>{palette.empty}</Command.Empty>
+          {palette.groups.map((g) => (
+            <Command.Group key={g.heading} heading={g.heading} className={styles.group}>
+              {g.items.map((item) => (
+                <Command.Item
+                  key={item.id}
+                  value={item.id}
+                  keywords={item.keywords}
+                  onSelect={() => run(item.id)}
+                  className={styles.item}
+                >
+                  {/* signal bar glides to the highlighted command */}
+                  {selected === item.id && (
+                    <motion.span
+                      layoutId="palette-selection"
+                      className={styles.selection}
+                      transition={{ type: "spring", stiffness: 520, damping: 42 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className={styles.cmd}>{item.label}</span>
+                  <span className={styles.hint}>{item.hint}</span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+          ))}
+        </Command.List>
+      </MotionConfig>
     </Command.Dialog>
   );
 }

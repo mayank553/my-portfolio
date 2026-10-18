@@ -63,7 +63,8 @@ export default function SceneSenseMock() {
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </svg>
-        <span className={s.query} aria-label={`Example search: ${QUERIES.join("; ")}`}>
+        <span className={s.query}>
+          <span className="visually-hidden">{`Example searches: ${QUERIES.join("; ")}`}</span>
           <span aria-hidden="true">{text}</span>
         </span>
         <span className={s.caret} aria-hidden="true" />

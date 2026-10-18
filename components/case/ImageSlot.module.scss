@@ -27,8 +27,26 @@
 .tag {
   @include mono-label(0.625rem);
   position: absolute;
+  z-index: 1;
   top: var(--space-3);
   left: var(--space-3);
+}
+
+.filled {
+  padding: 0;
+  overflow: hidden;
+  border-style: solid;
+  border-color: var(--line);
+
+  .tag {
+    padding: 0.15rem 0.4rem;
+    background: rgb(9 9 11 / 0.8);
+    border-radius: var(--r-xs);
+  }
+}
+
+.img {
+  object-fit: cover;
 }
 
 // AdalatTrack's own palette, used only inside its product frames

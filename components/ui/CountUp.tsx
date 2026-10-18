@@ -40,7 +40,9 @@ export default function CountUp({ value, prefix = "", suffix = "", duration = 14
   }, [value, duration]);
 
   return (
-    <span ref={ref} data-num aria-label={`${prefix}${value}${suffix}`}>
+    <span ref={ref} data-num>
+      {/* screen readers get the final value once; the animated digits are hidden */}
+      <span className="visually-hidden">{`${prefix}${value}${suffix}`}</span>
       <span aria-hidden="true">
         {prefix}
         {n}

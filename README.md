@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mayank Bhardwaj · Portfolio
 
-## Getting Started
+Next.js 16 (App Router) · TypeScript · SCSS modules · Framer Motion · React Three Fiber · Lenis · cmdk.
+Fully static: every page is prerendered.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start   # production build locally
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Node 20.9+ is required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit the copy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All text lives in [`content/site.ts`](content/site.ts). Components only render it.
+Any string written as `{{SOMETHING}}` shows on the site as an amber dashed slot, so nothing
+unfinished can pass as real.
 
-## Learn More
+To add a screenshot, replace an `{{IMAGE: …}}` string with `"/cases/file.webp | alt text"`
+and put the file in `public/cases/`. 16:10 works best. Blur reviewer names, avatars, phone
+numbers and emails before adding.
 
-To learn more about Next.js, take a look at the following resources:
+## Placeholders to fill
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Where | Placeholder |
+|---|---|
+| `public/` | `Mayank_Bhardwaj_Resume.pdf` (the Download résumé button and the `resume` command link here) |
+| AdalatTrack | `{{ADALATTRACK_URL}}`, `{{TIMELINE}}`, 4 × `{{IMAGE}}`, `{{WHAT YOU'D DO NEXT…}}`, optional real usage numbers |
+| MakeMyTrip | `{{TIMELINE}}`, 8 × `{{IMAGE}}` (2 evidence + 3 before/after pairs), impact/effort for 3 fixes, next steps |
+| SceneSense | `{{SCENESENSE_PROTOTYPE_URL}}`, `{{TIMELINE}}`, 3 × `{{IMAGE}}` |
+| Surety Plus | `{{TIMELINE}}`, `{{TOOLS USED}}`, 3 × `{{IMAGE}}`, target metrics |
+| Tata 1mg | `{{TIMELINE}}`, 3 × `{{IMAGE}}`, the prioritised persona (name, one line, why), RICE scores and rank for 7 pain points (2 pain points unnamed), next steps |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The CTA buttons stay disabled ("link pending") until their URL placeholder is replaced.
 
-## Deploy on Vercel
+## Deploy to Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this repo to GitHub.
+2. In Vercel: **Add New → Project**, import the repo. The framework preset is detected as Next.js, so there's nothing to configure.
+3. Deploy. `metadataBase`, `robots.txt` and `sitemap.xml` pick up the production domain from
+   `VERCEL_PROJECT_PRODUCTION_URL` automatically.
+4. Optional: add a custom domain under **Settings → Domains**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Or from the terminal: `npx vercel` (preview) then `npx vercel --prod`.
+
+## Hidden extras
+
+- Press `/` or Ctrl/⌘+K: command palette. Try `bw` for a pure chrome look.
+- First visit shows a 1.2 s intro (skippable; never with reduced motion or without JS).
+
+## Scripts
+
+- `node scripts/shot.mjs <phase> [path] [widths]`: Playwright screenshots into `screenshots/`, and flags horizontal overflow.
+- `node scripts/helmet-fallback.mjs`: re-renders `public/helmet-fallback.webp` from `/dev/helmet` (dev server running). Run it after changing the helmet.
+- `node scripts/lighthouse.mjs [path] [desktop|mobile]`: Lighthouse against `next start -p 3100`. Set `CHROME_PATH` to Chrome or Edge.
+
+## Notes
+
+- `references/` holds the mood images. It's git-ignored and never imported by the site.
+- The 3D helmet loads only on capable desktops, after the first interaction. Phones,
+  reduced-motion and low-power devices get the static render of the same helmet.
+- Fonts in `assets/` (OFL) are only used to render the Open Graph image.

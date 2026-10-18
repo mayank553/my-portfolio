@@ -7,7 +7,7 @@ import Toast from "@/components/layout/Toast";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Cursor from "@/components/layout/Cursor";
 import Loader from "@/components/layout/Loader";
-import CommandPalette from "@/components/command/CommandPalette";import "@/styles/globals.scss";
+import PaletteHost from "@/components/command/PaletteHost";import "@/styles/globals.scss";
 
 const michroma = Michroma({
   weight: "400",
@@ -75,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Toast />
-        <CommandPalette />
+        <PaletteHost />
         <SmoothScroll />
         <Cursor />
         <Loader />

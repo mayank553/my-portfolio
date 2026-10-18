@@ -7,8 +7,8 @@ export default function Nav() {
   return (
     <header className={styles.nav}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.mark} aria-label="Mayank Bhardwaj, home">
-          M<span className={styles.slash}>/</span>B
+        <Link href="/" className={styles.mark}>
+          M<span className={styles.slash}>/</span>B<span className="visually-hidden">, Mayank Bhardwaj, home</span>
         </Link>
         <nav aria-label="Primary" className={styles.links}>
           <ul role="list">

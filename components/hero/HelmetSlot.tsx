@@ -33,17 +33,22 @@ export default function HelmetSlot({ className }: { className?: string }) {
   const [active, setActive] = useState(true);
   const signal = useSignalColor();
 
-  // load three.js only after first paint, when the browser is idle
+  // three.js is ~1 MB: load it on the first sign of a person (pointer, scroll, key),
+  // then wait for an idle moment. Until then the identical static render shows.
   useEffect(() => {
     if (!canRun3D()) return;
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-    const start = () => setMount3D(true);
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(start, { timeout: 2500 });
-      return () => window.cancelIdleCallback?.(id);
-    }
-    const t = setTimeout(start, 1200);
-    return () => clearTimeout(t);
+    const events = ["pointermove", "pointerdown", "wheel", "scroll", "keydown", "touchstart"] as const;
+    let idleId = 0;
+    const start = () => {
+      events.forEach((e) => window.removeEventListener(e, start));
+      const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
+      idleId = ric(() => setMount3D(true), { timeout: 1500 });
+    };
+    events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, start));
+      (window.cancelIdleCallback ?? window.clearTimeout)(idleId);
+    };
   }, []);
 
   // pause rendering off screen
