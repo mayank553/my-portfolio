@@ -28,16 +28,23 @@ export default function LaunchPage() {
         </div>
       </section>
 
-      <section className={`${styles.specs} ${styles.heroNext} ${styles.band}`} id="glance">
-        <h2>{glance.title}</h2>
-        <dl className={styles.specTable}>
-          {glance.items.map((item) => (
-            <div key={item.label}>
-              <dt>{item.value}</dt>
-              <dd>{item.label}</dd>
-            </div>
-          ))}
-        </dl>
+      <section className={styles.glance} id="glance">
+        <h2 className={styles.sectionLabel}>{glance.title}</h2>
+        <ul className={styles.glanceList} role="list">
+          {glance.items.map((item) => {
+            // "Up to 98%": the qualifier is set small so the number stays one display line
+            const [, qualifier, figure] = item.value.match(/^(.*?)(\d\S*)$/) ?? ["", "", item.value];
+            return (
+              <li key={item.label}>
+                <p className={styles.glanceValue}>
+                  {qualifier && <span className={styles.glanceQualifier}>{qualifier}</span>}
+                  {figure}
+                </p>
+                <p className={styles.glanceLabel}>{item.label}</p>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className={styles.usage} id="work">

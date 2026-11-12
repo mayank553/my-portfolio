@@ -252,13 +252,18 @@
   }
 }
 
-// The band right below the hero (.heroNext) picks up the navy and lets it fall back to
-// --void over its own height, so the colour change has no hard edge.
-.heroNext {
-  position: relative;
-  isolation: isolate;
+// ================================================================ poster-mood sections
+// Every band below the hero: navy base, cyan/violet light pools, faint texture in the
+// margins, short wide-caps section label. Each band starts on the colour the previous
+// one ends on, so there are no seams.
 
-  &::before {
+.sectionLabel {
+  @include section-label;
+}
+
+// faint dot grid, masked to the outer margins so it never sits behind text
+@mixin margin-dots {
+  &::after {
     content: "";
     position: absolute;
     top: 0;
@@ -268,8 +273,96 @@
     width: 100vw;
     transform: translateX(-50%);
     pointer-events: none;
-    background: linear-gradient(180deg, var(--navy-1) 0%, var(--void) 100%);
+    background: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.5px) 0 0 / 22px 22px;
+    mask-image: linear-gradient(90deg, #000 0%, transparent 16%, transparent 84%, #000 100%);
   }
+}
+
+// ---------------------------------------------------------------- at a glance
+// continues the hero's navy-1 and settles on navy-0
+.glance {
+  @include container;
+  padding-block: var(--section-y);
+  @include poster-backdrop {
+    background:
+      radial-gradient(42rem 24rem at 10% 70%, rgb(var(--violet-rgb) / 0.12), transparent 70%),
+      radial-gradient(34rem 20rem at 92% 25%, rgb(var(--cyan-rgb) / 0.07), transparent 70%),
+      linear-gradient(180deg, var(--navy-1) 0%, var(--navy-0) 100%);
+  }
+  @include margin-dots;
+
+  .sectionLabel {
+    margin-bottom: var(--space-7);
+  }
+}
+
+.glanceList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+
+    // short lit segment on each top rule
+    &::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3rem;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      box-shadow: 0 0 8px rgb(var(--cyan-rgb) / 0.55);
+    }
+  }
+}
+
+.glanceValue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.4rem + 4vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 0%, #dfe4f4 60%, #b4bbd6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// sits on the number's baseline so every figure keeps the same top line
+.glanceQualifier {
+  margin-right: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  -webkit-text-fill-color: var(--text-on-navy-2);
+  color: var(--text-on-navy-2);
+}
+
+.glanceLabel {
+  max-width: 26ch;
+  margin: 0;
+  color: var(--text-on-navy-2);
+  font-size: var(--fs-small);
+  line-height: 1.5;
 }
 
 // Nav (rendered by the root layout) takes the navy tint on the launch home

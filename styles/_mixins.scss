@@ -159,6 +159,49 @@
     22px 22px;
 }
 
+// Full-bleed poster backdrop behind a contained section. Put the background in @content.
+// The section must not use its own ::before.
+@mixin poster-backdrop {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    transform: translateX(-50%);
+    pointer-events: none;
+    @content;
+  }
+}
+
+// Short section label: wide-spaced mono caps with a short cyan → violet rule above.
+// Only for short labels, never for sentences.
+@mixin section-label {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-lg);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-on-navy-2);
+
+  &::before {
+    content: "";
+    width: 2.5rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    box-shadow: 0 0 10px rgb(var(--cyan-rgb) / 0.45);
+  }
+}
+
 // Two-tone rim light on a transparent cut-out (left / right edge colours).
 @mixin rim-light($left: var(--cyan-rgb), $right: var(--violet-rgb)) {
   filter: drop-shadow(-2px 0 0 rgb(#{$left} / 0.75)) drop-shadow(-10px -2px 18px rgb(#{$left} / 0.4))
