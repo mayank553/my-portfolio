@@ -32,7 +32,8 @@
   padding-top: clamp(5rem, 12vh, 8rem);
 
   @include bp(lg) {
-    grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.72fr);
+    // copy column gets the room the 3-line headline needs down to 1024; portrait column min 20rem
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.66fr);
   }
 }
 
@@ -217,7 +218,7 @@
 
   @include bp(lg) {
     max-width: none; // the copy column sets the measure here
-    font-size: clamp(2.3rem, 3vw, 2.9rem);
+    font-size: clamp(2.05rem, 3vw, 2.9rem);
   }
 }
 
