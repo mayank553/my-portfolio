@@ -117,7 +117,7 @@ export const hero = {
 
 export const launch = {
   hero: {
-    identity: "Mayank Bhardwaj · Senior Business Analyst",
+    identity: { name: "Mayank Bhardwaj", role: "Senior Business Analyst" },
     headline: "Made for messy requirements. Built to ship.",
     ring: "Scope → Build → Ship",
     lede:

@@ -114,6 +114,16 @@
   pointer-events: none;
 }
 
+.stopCyan {
+  stop-color: var(--cyan);
+}
+.stopMid {
+  stop-color: color-mix(in oklab, var(--cyan) 45%, var(--violet));
+}
+.stopViolet {
+  stop-color: var(--violet);
+}
+
 .bloom path {
   fill: none;
   stroke: url(#hero-ring-grad);

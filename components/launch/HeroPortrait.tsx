@@ -31,9 +31,10 @@ export default function HeroPortrait({ ring }: { ring: string }) {
         <svg className={styles.ring} viewBox="0 -19 100 170" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="hero-ring-grad" gradientUnits="userSpaceOnUse" x1={CX - RX} y1="0" x2={CX + RX} y2="0">
-              <stop offset="0" stopColor="#22d3ee" />
-              <stop offset="0.55" stopColor="#5b8cf3" />
-              <stop offset="1" stopColor="#8b5cf6" />
+              {/* colours come from --cyan / --violet via CSS (see .stopCyan etc.) */}
+              <stop className={styles.stopCyan} offset="0" />
+              <stop className={styles.stopMid} offset="0.55" />
+              <stop className={styles.stopViolet} offset="1" />
             </linearGradient>
             <filter id="hero-ring-bloom" x="-20%" y="-60%" width="140%" height="220%">
               <feGaussianBlur stdDeviation="2.4" />

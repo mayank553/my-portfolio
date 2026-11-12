@@ -116,7 +116,9 @@
 .hero {
   position: relative;
   isolation: isolate;
-  border-bottom-color: transparent;
+  // no border at all: a transparent one leaves a 1px strip of page background
+  // below the absolutely positioned backdrop
+  border-bottom: 0;
 }
 
 // full-bleed navy backdrop + faint texture + cyan/violet pools, behind the hero grid
@@ -132,7 +134,8 @@
   background:
     radial-gradient(60rem 36rem at 78% 34%, rgb(var(--violet-rgb) / 0.16), transparent 70%),
     radial-gradient(40rem 30rem at 62% 20%, rgb(var(--cyan-rgb) / 0.1), transparent 70%),
-    linear-gradient(180deg, var(--navy-0) 0%, var(--navy-1) 62%, var(--void) 100%);
+    // ends on navy-1 so the band below (.keyBenefit) continues it with no seam
+    linear-gradient(180deg, var(--navy-0) 0%, var(--navy-1) 62%);
 
   &::before {
     content: "";
@@ -157,10 +160,15 @@
   }
 }
 
+// name and role: role drops to its own line on small screens instead of
+// breaking mid-phrase; one line with a "·" separator from md up
 .hero .identity {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 7px auto;
+  justify-content: start;
   align-items: center;
-  gap: var(--space-3);
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
   color: var(--text-on-navy);
   letter-spacing: 0.18em;
 
@@ -171,7 +179,21 @@
     border-radius: 50%;
     background: var(--ember);
     box-shadow: 0 0 10px 2px rgb(var(--ember-rgb) / 0.6);
-    flex: none;
+  }
+
+  .role {
+    grid-column: 2;
+    color: var(--text-on-navy-2);
+  }
+
+  @include bp(md) {
+    display: flex;
+
+    .role::before {
+      content: "·" / "";
+      margin-right: var(--space-3);
+      color: var(--text-on-navy-2);
+    }
   }
 }
 
@@ -202,7 +224,7 @@
 }
 
 .hero .actions a {
-  border-color: rgb(var(--cyan-rgb) / 0.4);
+  border-color: rgb(var(--cyan-rgb) / 0.55); // ≥3:1 non-text contrast on the navy
   color: var(--text-on-navy);
   transition:
     border-color var(--dur-fast) ease,
@@ -216,7 +238,7 @@
 .hero .actions a:first-child {
   background: var(--ember);
   border-color: var(--ember);
-  color: #0a0b14; // ~7.6:1 on ember
+  color: #0a0b14; // ~6.9:1 on ember
   font-weight: 600;
   box-shadow: 0 0 24px rgb(var(--ember-rgb) / 0.28);
 
@@ -224,6 +246,33 @@
     border-color: #ffb08a;
     box-shadow: 0 0 30px rgb(var(--ember-rgb) / 0.4);
   }
+}
+
+// The band right below the hero picks up the navy and lets it fall back to
+// --void over its own height, so the colour change has no hard edge.
+.keyBenefit {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--navy-1) 0%, var(--void) 100%);
+  }
+}
+
+// Nav (rendered by the root layout) takes the navy tint on the launch home
+// only; case-study pages keep the default near-black nav.
+:global(html):has(.heroBackdrop) {
+  --nav-bg: rgb(5 6 15 / 0.78); // --navy-0 at 78%
+  --nav-border: transparent;
 }
 
 .object {

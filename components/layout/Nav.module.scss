@@ -5,10 +5,11 @@
   top: 0;
   z-index: var(--z-nav);
   padding-top: env(safe-area-inset-top, 0px);
-  background: rgb(9 9 11 / 0.72);
+  // pages can retint the nav by setting these on :root (see LaunchPage)
+  background: var(--nav-bg, rgb(9 9 11 / 0.72));
   backdrop-filter: blur(10px) saturate(1.2);
   -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  border-bottom: 1px solid rgb(36 37 44 / 0.6);
+  border-bottom: 1px solid var(--nav-border, rgb(36 37 44 / 0.6));
 }
 
 .inner {

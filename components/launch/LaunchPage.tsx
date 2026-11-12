@@ -31,7 +31,11 @@ export default function LaunchPage() {
       <section className={`${styles.hero} ${styles.band}`}>
         <div className={styles.heroBackdrop} aria-hidden="true" />
         <div className={styles.heroCopy}>
-          <p className={styles.identity}>{launch.hero.identity}</p>
+          <p className={styles.identity}>
+            <span>{launch.hero.identity.name}</span>
+            <span className="visually-hidden">, </span>
+            <span className={styles.role}>{launch.hero.identity.role}</span>
+          </p>
           <h1>{launch.hero.headline}</h1>
           <p className={styles.lede}>{launch.hero.lede}</p>
           <div className={styles.actions}>
