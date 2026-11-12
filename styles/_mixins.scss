@@ -144,6 +144,27 @@
   }
 }
 
+// ---- poster mood ----
+// Faint tech texture: dot grid + thin concentric rings. Kept well under 8% opacity.
+@mixin bg-texture($ring-x: 82%, $ring-y: 30%) {
+  background-image:
+    repeating-radial-gradient(
+      circle at $ring-x $ring-y,
+      transparent 0 5.9rem,
+      rgb(var(--cyan-rgb) / 0.06) 5.9rem 6rem
+    ),
+    radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1.5px);
+  background-size:
+    100% 100%,
+    22px 22px;
+}
+
+// Two-tone rim light on a transparent cut-out (left / right edge colours).
+@mixin rim-light($left: var(--cyan-rgb), $right: var(--violet-rgb)) {
+  filter: drop-shadow(-2px 0 0 rgb(#{$left} / 0.75)) drop-shadow(-10px -2px 18px rgb(#{$left} / 0.4))
+    drop-shadow(2px 0 0 rgb(#{$right} / 0.75)) drop-shadow(12px -2px 22px rgb(#{$right} / 0.45));
+}
+
 // CSS barcode for microtext tags
 @mixin barcode($width: 6rem, $height: 0.875rem, $color: var(--chrome)) {
   display: block;

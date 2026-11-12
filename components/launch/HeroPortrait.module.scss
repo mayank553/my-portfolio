@@ -1,0 +1,182 @@
+@use "@/styles/mixins" as *;
+
+.figure {
+  position: relative;
+  width: min(86vw, 26rem);
+  margin-inline: auto;
+
+  @include bp(lg) {
+    width: min(100%, 32rem);
+  }
+}
+
+// Same box as the SVG viewBox (100 × 170): 19 units headroom + ~151 portrait.
+.stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 100 / 170;
+}
+
+.caption {
+  @include visually-hidden;
+}
+
+// soft cyan/violet light pooled behind the head and shoulders
+.halo {
+  position: absolute;
+  inset: 0 -30% 10%;
+  z-index: 0;
+  background:
+    radial-gradient(38% 26% at 30% 30%, rgb(var(--cyan-rgb) / 0.26), transparent 70%),
+    radial-gradient(42% 30% at 66% 34%, rgb(var(--violet-rgb) / 0.3), transparent 72%),
+    radial-gradient(50% 40% at 48% 46%, rgb(var(--violet-rgb) / 0.1), transparent 75%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+// ---- vertical light bars ----
+.bars {
+  position: absolute;
+  top: -8%;
+  bottom: 6%;
+  left: 18%;
+  right: -22%;
+  z-index: 1;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%);
+
+  span {
+    --x: calc(var(--i) * 13.5%);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x);
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgb(var(--cyan-rgb) / 0.75) 35%, rgb(var(--violet-rgb) / 0.8) 75%, transparent);
+    box-shadow: 0 0 14px 2px rgb(var(--violet-rgb) / 0.35);
+    opacity: 0.55;
+  }
+
+  // vary widths and tones so it reads as light, not a fence
+  span:nth-child(2) {
+    width: 9px;
+    opacity: 0.22;
+    filter: blur(2px);
+  }
+  span:nth-child(3) {
+    width: 1px;
+    opacity: 0.75;
+  }
+  span:nth-child(4) {
+    width: 16px;
+    opacity: 0.14;
+    filter: blur(4px);
+  }
+  span:nth-child(5) {
+    width: 3px;
+    opacity: 0.45;
+    background: linear-gradient(180deg, transparent, rgb(var(--violet-rgb) / 0.9) 45%, transparent);
+  }
+  span:nth-child(6) {
+    width: 6px;
+    opacity: 0.25;
+    filter: blur(1.5px);
+  }
+  span:nth-child(7) {
+    width: 1px;
+    opacity: 0.6;
+  }
+
+  @include motion-ok {
+    span {
+      animation: bar-drift calc(14s + var(--i) * 1.7s) ease-in-out calc(var(--i) * -2.3s) infinite alternate;
+    }
+  }
+}
+
+@keyframes bar-drift {
+  from {
+    transform: translate3d(0, -4%, 0);
+  }
+  to {
+    transform: translate3d(0, 5%, 0);
+  }
+}
+
+// ---- halo ring (behind the portrait) ----
+.ring {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bloom path {
+  fill: none;
+  stroke: url(#hero-ring-grad);
+  stroke-width: 8;
+  opacity: 0.55;
+}
+
+.ribbon path {
+  fill: none;
+  stroke: url(#hero-ring-grad);
+  stroke-width: 6.2;
+  opacity: 0.92;
+}
+
+// thin hot edge along the top of the band
+.edge {
+  fill: none;
+  stroke: #e6fbff;
+  stroke-width: 0.35;
+  opacity: 0.8;
+  transform: translateY(-3px);
+}
+
+.ringText {
+  font-family: var(--font-mono);
+  font-size: 3px;
+  font-weight: 500;
+  letter-spacing: 0.32px;
+  fill: #ffffff;
+}
+
+@include motion-ok {
+  .bloom {
+    animation: ring-pulse 6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ring-pulse {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// ---- portrait ----
+.portrait {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 100%;
+  height: auto;
+  // 151 of 170 units
+  max-height: 88.9%;
+  object-fit: contain;
+  object-position: bottom;
+  // fade the bottom AND the cropped side edges, so the rim light only traces
+  // his real silhouette, never the image box
+  mask-image:
+    linear-gradient(180deg, #000 72%, transparent 97%),
+    linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-composite: intersect;
+  @include rim-light;
+}

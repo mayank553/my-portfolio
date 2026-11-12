@@ -39,6 +39,19 @@ $void: #09090b;
   --signal-hot: #ffe2d8; // near-white centre of the visor band
   --signal-text: var(--signal);
 
+  // poster-mood palette (navy base, cyan→violet light, ember accent)
+  --navy-0: #05060f;
+  --navy-1: #0b1030;
+  --cyan: #22d3ee;
+  --cyan-rgb: 34 211 238;
+  --violet: #8b5cf6;
+  --violet-rgb: 139 92 246;
+  --ember: #ff6a2a;
+  --ember-rgb: 255 106 42;
+  --text-on-navy: #e8eaf2; // ~15:1 on --navy-0
+  --text-on-navy-2: #aeb4c8; // ~9:1 on --navy-0
+  --grad-light: linear-gradient(90deg, var(--cyan), var(--violet));
+
   --ok: #3fbf7f;
   --warn: #e9a23b;
   --bad: #e5534b;

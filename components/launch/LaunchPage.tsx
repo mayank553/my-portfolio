@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cases, launch, person, thinking } from "@/content/site";
+import HeroPortrait from "./HeroPortrait";
 import styles from "./LaunchPage.module.scss";
 
 function ProductObject({ state, label }: { state: "card" | "phone" | "back" | "rest"; label: string }) {
@@ -28,6 +29,7 @@ export default function LaunchPage() {
   return (
     <div className={styles.page}>
       <section className={`${styles.hero} ${styles.band}`}>
+        <div className={styles.heroBackdrop} aria-hidden="true" />
         <div className={styles.heroCopy}>
           <p className={styles.identity}>{launch.hero.identity}</p>
           <h1>{launch.hero.headline}</h1>
@@ -38,7 +40,7 @@ export default function LaunchPage() {
           </div>
         </div>
         <div className={styles.heroObject}>
-          <ProductObject state="card" label="Messy requirements" />
+          <HeroPortrait ring={launch.hero.ring} />
         </div>
       </section>
 

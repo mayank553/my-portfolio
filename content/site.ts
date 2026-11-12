@@ -119,6 +119,7 @@ export const launch = {
   hero: {
     identity: "Mayank Bhardwaj · Senior Business Analyst",
     headline: "Made for messy requirements. Built to ship.",
+    ring: "Scope → Build → Ship",
     lede:
       "I write the spec, build the prototype, and make the trade-offs visible before a team spends two sprints discovering them.",
     primary: { label: "See usage", href: "#work" },
