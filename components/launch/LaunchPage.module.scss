@@ -365,6 +365,102 @@
   line-height: 1.5;
 }
 
+// ---------------------------------------------------------------- theme across the work
+// navy-0 → navy-1 → navy-0 with faint concentric rings on the right
+.theme {
+  @include container;
+  padding-block: var(--section-y);
+  display: grid;
+  gap: var(--space-7);
+  @include poster-backdrop {
+    background:
+      radial-gradient(36rem 26rem at 85% 50%, rgb(var(--violet-rgb) / 0.14), transparent 70%),
+      linear-gradient(180deg, var(--navy-0) 0%, var(--navy-1) 50%, var(--navy-0) 100%);
+  }
+
+  // rings on their own layer so only they fade at the edges, not the navy
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: repeating-radial-gradient(circle at 88% 50%, transparent 0 5.9rem, rgb(var(--cyan-rgb) / 0.06) 5.9rem 6rem);
+    mask-image: radial-gradient(closest-side at 88% 50%, #000 40%, transparent 100%);
+  }
+
+  @include bp(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: var(--space-9);
+  }
+}
+
+.themeHead {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.themeStatement {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--text-on-navy);
+}
+
+.themeRows {
+  display: grid;
+  margin: 0;
+
+  div {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+
+    &:last-child {
+      border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    }
+
+    @include bp(md) {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      align-items: baseline;
+      gap: var(--space-5);
+    }
+  }
+
+  dt {
+    @include mono-label(var(--fs-mono), var(--text-on-navy-2));
+    letter-spacing: 0.2em;
+  }
+
+  dd {
+    margin: 0;
+    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+    line-height: 1.4;
+  }
+}
+
+.themePromise {
+  color: var(--text-on-navy);
+}
+
+.themeArrow {
+  color: var(--cyan);
+}
+
+.themeReality {
+  color: var(--text-on-navy-2);
+}
+
 // ---------------------------------------------------------------- case studies
 // navy-0 throughout, violet pool on the right behind a few vertical light bars
 .work {

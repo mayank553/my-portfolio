@@ -84,17 +84,19 @@ export default function LaunchPage() {
         </div>
       </section>
 
-      <section className={`${styles.specs} ${styles.band}`} id="theme">
-        <div className={styles.sectionHead}>
-          <h2>{theme.title}</h2>
-          <p>{theme.statement}</p>
+      <section className={styles.theme} id="theme">
+        <div className={styles.themeHead}>
+          <h2 className={styles.sectionLabel}>{theme.title}</h2>
+          <p className={styles.themeStatement}>{theme.statement}</p>
         </div>
-        <dl className={styles.specTable}>
+        <dl className={styles.themeRows}>
           {theme.rows.map((row) => (
             <div key={row.area}>
               <dt>{row.area}</dt>
               <dd>
-                {row.promise} → {row.reality}
+                <span className={styles.themePromise}>{row.promise}</span>
+                <span className={styles.themeArrow}> → </span>
+                <span className={styles.themeReality}>{row.reality}</span>
               </dd>
             </div>
           ))}
