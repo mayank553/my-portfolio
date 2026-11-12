@@ -1,3 +1,4 @@
+import { ui } from "@/content/site";
 import Text from "@/components/ui/Placeholder";
 import styles from "./DataTable.module.scss";
 
@@ -8,7 +9,7 @@ export default function DataTable({ caption, columns, rows }: Props) {
   return (
     <div className={styles.wrap}>
     <p className={styles.hint} aria-hidden="true">
-      Swipe for all columns →
+      {ui.swipeHint}
     </p>
     <div className={styles.scroll} role="region" aria-label={caption} tabIndex={0}>
       <table className={styles.table}>

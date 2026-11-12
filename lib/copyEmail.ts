@@ -1,7 +1,8 @@
 import { showToast } from "./toast";
+import { ui } from "@/content/site";
 
 /** Copies the email and toasts. If the clipboard is unavailable, selects the text so it can be copied by hand. */
-export async function copyEmail(email: string, copiedLabel = "Email copied", fallbackEl?: HTMLElement | null) {
+export async function copyEmail(email: string, copiedLabel = ui.emailCopied, fallbackEl?: HTMLElement | null) {
   try {
     await navigator.clipboard.writeText(email);
     showToast(copiedLabel);
@@ -14,6 +15,6 @@ export async function copyEmail(email: string, copiedLabel = "Email copied", fal
       sel?.removeAllRanges();
       sel?.addRange(range);
     }
-    showToast("Selected. Press Ctrl+C to copy");
+    showToast(ui.emailSelected);
   }
 }

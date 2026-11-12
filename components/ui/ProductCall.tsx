@@ -1,7 +1,6 @@
-import { work } from "@/content/site";
 import styles from "./ProductCall.module.scss";
 
-export default function ProductCall({ children, label = work.productCallLabel }: { children: string; label?: string }) {
+export default function ProductCall({ children, label }: { children: string; label: string }) {
   return (
     <aside className={styles.box}>
       <p className={styles.label}>{label}</p>

@@ -4,21 +4,13 @@ import { Command } from "cmdk";
 import { MotionConfig, motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { palette, person, type CommandId } from "@/content/site";
+import { cases, palette, person, type CommandId } from "@/content/site";
 import { PALETTE_EVENT } from "@/lib/palette";
 import { scrollToTarget } from "@/lib/lenis";
 import { copyEmail } from "@/lib/copyEmail";
-import { isSignalOff, setSignalOff } from "@/lib/signal";
-import { showToast } from "@/lib/toast";
 import styles from "./CommandPalette.module.scss";
 
-const CASE_SLUG: Partial<Record<CommandId, string>> = {
-  adalattrack: "adalattrack",
-  makemytrip: "makemytrip",
-  scenesense: "scenesense",
-  suretyplus: "surety-plus",
-  "1mg": "tata-1mg",
-};
+const CASE_SLUGS = new Set<string>(cases.map((c) => c.slug));
 
 function isTyping(el: EventTarget | null) {
   const t = el as HTMLElement | null;
@@ -62,8 +54,7 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
     (id: CommandId) => {
       setOpen(false);
       setQuery("");
-      const slug = CASE_SLUG[id];
-      if (slug) return router.push(`/work/${slug}`);
+      if (CASE_SLUGS.has(id)) return router.push(`/work/${id}`);
       switch (id) {
         case "work":
         case "experience":
@@ -76,11 +67,6 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
           return void copyEmail(person.email);
         case "resume":
           return void window.open(person.resume, "_blank", "noopener");
-        case "bw": {
-          const off = !isSignalOff();
-          setSignalOff(off);
-          return showToast(off ? palette.bwOn : palette.bwOff);
-        }
       }
     },
     [goSection, pathname, router],
@@ -93,7 +79,7 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
         setOpen(o);
         if (!o) setQuery("");
       }}
-      label="Command palette"
+      label={palette.label}
       loop
       value={selected}
       onValueChange={setSelected}

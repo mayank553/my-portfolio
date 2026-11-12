@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { meta } from "@/content/site";
+import { meta, ui } from "@/content/site";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import Toast from "@/components/layout/Toast";
@@ -47,9 +47,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Runs before paint: marks JS as available (reveal styles only apply then), restores `bw`,
+// Runs before paint: marks JS as available (reveal styles only apply then)
 // and decides whether the first-visit intro runs (`intro-run` stays, to delay the hero sweep).
-const bootScript = `(function(){var r=document.documentElement;r.classList.add('js');try{if(localStorage.getItem('signal')==='off')r.dataset.signal='off';if(!localStorage.getItem('intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro','intro-run')}catch(e){}})()`;
+const bootScript = `(function(){var r=document.documentElement;r.classList.add('js');try{if(!localStorage.getItem('intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro','intro-run')}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -63,7 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <a className="skip-link" href="#main">
-          Skip to content
+          {ui.skipLink}
         </a>
         <Nav />
         <main id="main">{children}</main>

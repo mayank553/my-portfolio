@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { loader } from "@/content/site";
 import styles from "./Loader.module.scss";
 
 // CSS already fades the overlay out at 1.2s from first paint; this only tidies up
@@ -36,13 +35,6 @@ export default function Loader() {
 
   return (
     <div className={styles.loader} aria-hidden="true">
-      <div className={styles.words}>
-        {loader.words.map((w, i) => (
-          <span key={w} style={{ "--i": i } as React.CSSProperties}>
-            {w}
-          </span>
-        ))}
-      </div>
       <span className={styles.band} />
     </div>
   );

@@ -16,7 +16,7 @@ const lowerArc = `M ${CX + RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX - RX} ${CY}`;
 
 const BARS = 7;
 
-export default function HeroPortrait({ ring }: { ring: string }) {
+export default function HeroPortrait({ alt }: { alt: string }) {
   return (
     <figure className={styles.figure}>
       <div className={styles.stage}>
@@ -39,7 +39,6 @@ export default function HeroPortrait({ ring }: { ring: string }) {
             <filter id="hero-ring-bloom" x="-20%" y="-60%" width="140%" height="220%">
               <feGaussianBlur stdDeviation="2.4" />
             </filter>
-            <path id="hero-ring-upper" d={upperArc} />
           </defs>
           <g transform={`rotate(${TILT} ${CX} ${CY})`}>
             <g className={styles.bloom} filter="url(#hero-ring-bloom)">
@@ -51,11 +50,6 @@ export default function HeroPortrait({ ring }: { ring: string }) {
               <path d={lowerArc} />
             </g>
             <path className={styles.edge} d={upperArc} />
-            <text className={styles.ringText} dominantBaseline="central">
-              <textPath href="#hero-ring-upper" startOffset="50%" textAnchor="middle">
-                {ring.toUpperCase()}
-              </textPath>
-            </text>
           </g>
         </svg>
 
@@ -65,11 +59,10 @@ export default function HeroPortrait({ ring }: { ring: string }) {
           width={760}
           height={1146}
           sizes="(min-width: 1024px) 32rem, 86vw"
-          alt="Mayank Bhardwaj in a dark suit, arms crossed, smiling"
+          alt={alt}
           priority
         />
       </div>
-      <figcaption className={styles.caption}>{ring}</figcaption>
     </figure>
   );
 }

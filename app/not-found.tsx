@@ -1,15 +1,16 @@
 import Button from "@/components/ui/Button";
+import { ui } from "@/content/site";
 
 export default function NotFound() {
   return (
     <section className="container" style={{ paddingBlock: "var(--section-y)", display: "grid", gap: "var(--space-5)" }}>
-      <p className="mono">404 / Not in the spec</p>
+      <p className="mono">{ui.notFound.code}</p>
       <h1 className="display" style={{ fontSize: "var(--fs-h2)" }}>
-        This page was never scoped.
+        {ui.notFound.title}
       </h1>
       <div>
         <Button href="/" variant="solid">
-          Back to the start
+          {ui.notFound.back}
         </Button>
       </div>
     </section>

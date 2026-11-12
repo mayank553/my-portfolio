@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cases, getCase, type CaseStudy } from "@/content/site";
+import { cases, getCase, ui, type CaseBlock as Block } from "@/content/site";
 import CaseHeader from "@/components/case/CaseHeader";
 import CaseBlock, { caseBlockStyles as s } from "@/components/case/CaseBlock";
 import DataTable from "@/components/case/DataTable";
@@ -29,15 +29,13 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const next = cases[(i + 1) % cases.length];
   const brand = study.slug === "adalattrack" ? ("adalattrack" as const) : undefined;
 
-  const blocks = buildBlocks(study, brand);
-
   return (
     <article>
       <CaseHeader study={study} />
       <div className={styles.body}>
-        {blocks.map((b, n) => (
-          <CaseBlock key={b.title} index={String(n + 1).padStart(2, "0")} title={b.title}>
-            {b.content}
+        {study.blocks.map((block, n) => (
+          <CaseBlock key={block.title} index={String(n + 1).padStart(2, "0")} title={block.title}>
+            {renderBlock(block, `${study.title} ${block.title}`, brand)}
           </CaseBlock>
         ))}
         <NextCase study={next} />
@@ -46,118 +44,58 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   );
 }
 
-function buildBlocks(study: CaseStudy, brand?: "adalattrack") {
-  const { page } = study;
-  const blocks: { title: string; content: React.ReactNode }[] = [];
-
-  blocks.push({
-    title: "The problem",
-    content: (
-      <>
-        <p className={styles.lead}>{study.problem}</p>
-        {page.evidence.text.map((t) => (
-          <p key={t}>{t}</p>
-        ))}
-        {page.brandNote && <p className={s.note}>{page.brandNote}</p>}
-        <div className={page.evidence.images.length > 1 ? s.pair : undefined}>
-          {page.evidence.images.map((img) => (
-            <ImageSlot key={img} label={img} tag="Evidence" brand={brand} />
-          ))}
-        </div>
-        {page.evidence.note && <p className={s.note}>{page.evidence.note}</p>}
-      </>
-    ),
-  });
-
-  blocks.push({
-    title: "Who it's for",
-    content: (
-      <>
-        <div className={s.persona}>
-          {page.persona.label && <span className={s.personaTag}>{page.persona.label}</span>}
-          <h3>
-            <Text>{page.persona.name}</Text>
-          </h3>
-          <p>
-            <Text>{page.persona.summary}</Text>
-          </p>
-          <p>
-            <strong>Why this one: </strong>
-            <Text>{page.persona.why}</Text>
-          </p>
-        </div>
-      </>
-    ),
-  });
-
-  blocks.push({
-    title: "Prioritisation",
-    content: (
-      <>
-        <p className={s.note}>Method: {page.prioritisation.method}</p>
-        <DataTable
-          caption={`${study.title} prioritisation, ${page.prioritisation.method}`}
-          columns={page.prioritisation.columns}
-          rows={page.prioritisation.rows}
+function Images({ images, brand }: { images: string[]; brand?: "adalattrack" }) {
+  const pair = images.length > 1;
+  return (
+    <div className={pair ? s.pair : undefined}>
+      {images.map((img, k) => (
+        <ImageSlot
+          key={img}
+          label={img}
+          brand={brand}
+          tag={pair ? (k === 0 ? ui.imageTags.before : ui.imageTags.after) : undefined}
         />
-      </>
-    ),
-  });
+      ))}
+    </div>
+  );
+}
 
-  blocks.push({
-    title: "The solution",
-    content: (
-      <>
-        {page.solution.map((step) => (
-          <div key={step.title} className={s.step}>
-            <h3>{step.title}</h3>
-            <p>{step.caption}</p>
-            <div className={step.images.length > 1 ? s.pair : undefined}>
-              {step.images.map((img, k) => (
-                <ImageSlot
-                  key={img}
-                  label={img}
-                  brand={brand}
-                  tag={step.images.length > 1 ? (k === 0 ? "Before" : "After") : undefined}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </>
-    ),
-  });
-
-  if (study.productCall) {
-    blocks.push({ title: "The product call", content: <ProductCall>{study.productCall}</ProductCall> });
+function renderBlock(block: Block, caption: string, brand?: "adalattrack") {
+  switch (block.type) {
+    case "text":
+      return (
+        <>
+          {block.paragraphs.map((p, k) => (
+            <p key={p} className={k === 0 ? styles.lead : undefined}>
+              {p}
+            </p>
+          ))}
+          {block.images && <Images images={block.images} brand={brand} />}
+        </>
+      );
+    case "list":
+      return (
+        <ul className={s.list}>
+          {block.items.map((item) => (
+            <li key={item}>
+              <Text>{item}</Text>
+            </li>
+          ))}
+        </ul>
+      );
+    case "table":
+      return <DataTable caption={caption} columns={block.columns} rows={block.rows} />;
+    case "steps":
+      return block.steps.map((step) => (
+        <div key={step.title} className={s.step}>
+          <h3>{step.title}</h3>
+          <p>{step.caption}</p>
+          <Images images={step.images} brand={brand} />
+        </div>
+      ));
+    case "callout":
+      return <ProductCall label={block.title}>{block.text}</ProductCall>;
+    case "metrics":
+      return <MetricChips label={block.label} items={block.items} />;
   }
-  if (study.northStar) {
-    blocks.push({ title: "North star", content: <ProductCall label="North star">{study.northStar}</ProductCall> });
-  }
-
-  blocks.push({
-    title: "Metrics",
-    content: study.metrics ? (
-      <MetricChips items={study.metrics} />
-    ) : (
-      <p>
-        <Text>{study.pill.kind === "shipped" ? "{{REAL USAGE NUMBERS, IF YOU WANT TO SHARE THEM}}" : "{{TARGET METRICS}}"}</Text>
-      </p>
-    ),
-  });
-
-  blocks.push({
-    title: "What I'd do next",
-    content: (
-      <ul className={s.list}>
-        {page.next.map((n) => (
-          <li key={n}>
-            <Text>{n}</Text>
-          </li>
-        ))}
-      </ul>
-    ),
-  });
-
-  return blocks;
 }

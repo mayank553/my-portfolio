@@ -248,9 +248,9 @@
   }
 }
 
-// The band right below the hero picks up the navy and lets it fall back to
+// The band right below the hero (.heroNext) picks up the navy and lets it fall back to
 // --void over its own height, so the colour change has no hard edge.
-.keyBenefit {
+.heroNext {
   position: relative;
   isolation: isolate;
 
@@ -442,7 +442,7 @@
   gap: var(--space-5);
 
   @include bp(lg) {
-    grid-template-columns: 4rem minmax(0, 1fr) minmax(16rem, 22rem);
+    grid-template-columns: 4rem minmax(0, 1fr);
     align-items: start;
   }
 }
@@ -521,7 +521,7 @@
   gap: var(--space-6);
 
   @include bp(lg) {
-    grid-template-columns: minmax(0, 0.9fr) 18rem minmax(25rem, 1fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(25rem, 1fr);
     align-items: center;
   }
 }
@@ -633,7 +633,7 @@
   align-items: end;
 
   @include bp(lg) {
-    grid-template-columns: minmax(0, 1fr) 18rem 15rem;
+    grid-template-columns: minmax(0, 1fr) 18rem;
   }
 }
 

@@ -55,12 +55,11 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", padding: "70px 0 0 72px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: "JetBrains Mono", fontSize: 20, letterSpacing: 3, color: "#B9BCC6" }}>
             <div style={{ width: 12, height: 12, borderRadius: 9999, background: SIGNAL, boxShadow: `0 0 12px ${SIGNAL}` }} />
-            MAYANK BHARDWAJ · SENIOR BUSINESS ANALYST
+            {`${meta.og.name} · ${meta.og.role}`.toUpperCase()}
           </div>
-          <div style={{ display: "flex", flexDirection: "column", marginTop: 40, fontSize: 104, lineHeight: 1.08, letterSpacing: 3 }}>
-            <span style={{ backgroundImage: "linear-gradient(180deg, #ffffff 0%, #9a9da7 100%)", backgroundClip: "text", color: "transparent" }}>SCOPE.</span>
-            <span style={{ backgroundImage: "linear-gradient(180deg, #ffffff 0%, #9a9da7 100%)", backgroundClip: "text", color: "transparent" }}>BUILD.</span>
-            <span style={{ color: SIGNAL }}>SHIP.</span>
+          {/* long approved headline: smaller type and a max width so it clears the portrait */}
+          <div style={{ display: "flex", marginTop: 36, maxWidth: 640, fontSize: 46, lineHeight: 1.2, letterSpacing: 1, color: "#EEEFF2" }}>
+            {meta.og.headline}
           </div>
         </div>
 
