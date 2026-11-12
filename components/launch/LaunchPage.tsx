@@ -47,11 +47,14 @@ export default function LaunchPage() {
         </ul>
       </section>
 
-      <section className={styles.usage} id="work">
-        <div className={styles.sectionHead}>
-          <h2>{work.title}</h2>
+      <section className={styles.work} id="work">
+        <div className={styles.workBars} aria-hidden="true">
+          {Array.from({ length: 5 }, (_, i) => (
+            <span key={i} />
+          ))}
         </div>
-        <div className={styles.usageGrid}>
+        <h2 className={styles.sectionLabel}>{work.title}</h2>
+        <div className={styles.workGrid}>
           <nav className={styles.caseIndex} aria-label={ui.caseIndex}>
             {cases.map((item) => (
               <a key={item.slug} href={`#case-${item.slug}`}>
@@ -59,18 +62,22 @@ export default function LaunchPage() {
               </a>
             ))}
           </nav>
-          <div className={styles.caseBeats}>
+          <div className={styles.caseList}>
             {cases.map((item) => (
-              <article className={styles.caseBeat} id={`case-${item.slug}`} key={item.slug}>
-                <div className={styles.caseMeta}>
+              <article className={styles.caseCard} id={`case-${item.slug}`} key={item.slug}>
+                <p className={styles.caseMeta}>
                   <span>
                     {item.index}/{String(cases.length).padStart(2, "0")}
                   </span>
-                  <span>{item.pill.label}</span>
-                </div>
+                  <span className={styles.casePill} data-kind={item.pill.kind}>
+                    {item.pill.label}
+                  </span>
+                </p>
                 <h3>{item.title}</h3>
-                <p>{item.hook}</p>
-                <Link href={`/work/${item.slug}`}>{ui.readCase}</Link>
+                <p className={styles.caseHook}>{item.hook}</p>
+                <Link href={`/work/${item.slug}`} className={styles.caseLink}>
+                  {ui.readCase}
+                </Link>
               </article>
             ))}
           </div>
