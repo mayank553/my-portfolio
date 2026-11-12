@@ -104,30 +104,39 @@ export default function LaunchPage() {
       </section>
 
       <section className={styles.experience} id="experience">
-        <div className={styles.sectionHead}>
-          <h2>{experience.title}</h2>
-        </div>
-        <ol className={styles.timeline}>
+        <h2 className={styles.sectionLabel}>{experience.title}</h2>
+        <ol className={styles.roles}>
           {experience.jobs.map((job) => (
             <li key={`${job.company}-${job.dates}`}>
-              <h3>
-                {job.title} · {job.company} · {job.city} · {job.dates}
-              </h3>
-              <ul>
-                {job.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              <p className={styles.roleWhen}>
+                <span>{job.dates}</span>
+                <span className="visually-hidden">, </span>
+                <span>{job.city}</span>
+              </p>
+              <div>
+                <h3 className={styles.roleTitle}>
+                  {job.title}
+                  <span className="visually-hidden">, </span>
+                  <span className={styles.roleCompany}>{job.company}</span>
+                </h3>
+                <ul className={styles.rolePoints}>
+                  {job.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ol>
-        <div className={styles.credentials}>
+        <div className={styles.creds}>
           {experience.columns.map((col) => (
             <div key={col.title}>
               <h3>{col.title}</h3>
-              {col.items.map((item) => (
-                <p key={item}>{item}</p>
-              ))}
+              <ul>
+                {col.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
