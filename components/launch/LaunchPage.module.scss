@@ -700,6 +700,167 @@
   letter-spacing: 0.16em;
 }
 
+// ---------------------------------------------------------------- contact
+// navy-1 → navy-0 (footer continues navy-0); light pooled behind the portrait,
+// a lit line along the top edge mirroring the hero's bottom edge
+.contact {
+  @include container;
+  padding-block: var(--section-y);
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+  @include poster-backdrop {
+    background:
+      radial-gradient(36rem 30rem at 82% 55%, rgb(var(--violet-rgb) / 0.18), transparent 70%),
+      radial-gradient(26rem 22rem at 70% 35%, rgb(var(--cyan-rgb) / 0.09), transparent 70%),
+      linear-gradient(180deg, var(--navy-1) 0%, var(--navy-0) 100%);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan) 22%, #e6f6ff 50%, var(--violet) 78%, transparent);
+    box-shadow:
+      0 0 12px 1px rgb(var(--cyan-rgb) / 0.35),
+      0 0 40px 4px rgb(var(--violet-rgb) / 0.18);
+  }
+
+  @include bp(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    gap: var(--space-9);
+  }
+}
+
+.contactCopy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.contactTitle {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.4rem, 1.2rem + 4.6vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e6f3 55%, #aab2d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.contactLine {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--text-on-navy-2);
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+}
+
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.contactPrimary,
+.contactSecondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid rgb(var(--cyan-rgb) / 0.55); // ≥3:1 on the navy
+  background: transparent;
+  color: var(--text-on-navy);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+
+  &:hover {
+    border-color: var(--cyan);
+  }
+}
+
+// the one orange element in the band: the email itself
+.contactPrimary {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: #0a0b14; // ~6.9:1 on ember
+  font-weight: 600;
+  box-shadow: 0 0 24px rgb(var(--ember-rgb) / 0.28);
+
+  &:hover {
+    border-color: #ffb08a;
+    box-shadow: 0 0 30px rgb(var(--ember-rgb) / 0.4);
+  }
+}
+
+.contactWhere {
+  @include mono-label(var(--fs-mono), var(--text-on-navy-2));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  letter-spacing: 0.2em;
+
+  &::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px 2px rgb(var(--cyan-rgb) / 0.5);
+  }
+}
+
+.contactPortrait {
+  position: relative;
+  justify-self: center;
+  width: min(70vw, 22rem);
+  margin: 0;
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    // fade the bottom and the cropped sides so the rim light follows the silhouette only
+    mask-image:
+      linear-gradient(180deg, #000 70%, transparent 98%),
+      linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+// rim light lives on a wrapper: on the <img> itself the mask would clip the glow
+// at the image box's top edge
+.contactCut {
+  position: relative;
+  display: block;
+  @include rim-light;
+}
+
+// gradients sit well inside the box so no edge of it is ever visible
+.contactGlow {
+  position: absolute;
+  inset: -20% -30% 5%;
+  background:
+    radial-gradient(30% 24% at 38% 42%, rgb(var(--cyan-rgb) / 0.22), transparent 100%),
+    radial-gradient(34% 28% at 62% 50%, rgb(var(--violet-rgb) / 0.26), transparent 100%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
 // ---------------------------------------------------------------- case studies
 // navy-0 throughout, violet pool on the right behind a few vertical light bars
 .work {
@@ -908,6 +1069,9 @@
 :global(html):has(.heroBackdrop) {
   --nav-bg: rgb(5 6 15 / 0.78); // --navy-0 at 78%
   --nav-border: transparent;
+  // footer continues the contact band's navy-0
+  --footer-bg: var(--navy-0);
+  --footer-border: rgb(255 255 255 / 0.07);
 }
 
 .object {

@@ -163,24 +163,29 @@ export default function LaunchPage() {
         </div>
       </section>
 
-      <section className={styles.hire} id="contact">
-        <div className={styles.hireCopy}>
-          <h2>{contact.headline}</h2>
-          <p>{contact.line}</p>
-          <div className={styles.contactGrid}>
-            <a href={`mailto:${person.email}`} data-email="">
+      <section className={styles.contact} id="contact">
+        <div className={styles.contactCopy}>
+          <h2 className={styles.contactTitle}>{contact.headline}</h2>
+          <p className={styles.contactLine}>{contact.line}</p>
+          <div className={styles.contactActions}>
+            <a href={`mailto:${person.email}`} className={styles.contactPrimary} data-email="">
               {person.email}
             </a>
-            <CopyEmailButton />
-            <a href={person.linkedin.href} target="_blank" rel="noreferrer">
+            <CopyEmailButton className={styles.contactSecondary} />
+            <a href={person.linkedin.href} target="_blank" rel="noreferrer" className={styles.contactSecondary}>
               {person.linkedin.label}
             </a>
-            <a href={person.resume}>{ui.downloadResume}</a>
+            <a href={person.resume} className={styles.contactSecondary}>
+              {ui.downloadResume}
+            </a>
           </div>
-          <p>{person.location}</p>
+          <p className={styles.contactWhere}>{person.location}</p>
         </div>
-        <figure className={styles.hirePortrait}>
-          <Image src="/portrait.webp" width={360} height={460} alt="" />
+        <figure className={styles.contactPortrait} aria-hidden="true">
+          <div className={styles.contactGlow} />
+          <span className={styles.contactCut}>
+            <Image src="/portrait.webp" width={360} height={543} alt="" sizes="(min-width: 1024px) 22rem, 70vw" />
+          </span>
         </figure>
       </section>
     </div>

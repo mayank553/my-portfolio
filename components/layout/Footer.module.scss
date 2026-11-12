@@ -1,8 +1,11 @@
 @use "mixins" as *;
 
+// pages can retint the footer by setting these on :root (see LaunchPage)
 .footer {
   @include hairline(top);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--footer-bg, transparent);
+  border-top-color: var(--footer-border, var(--line));
 }
 
 .inner {
