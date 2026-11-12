@@ -2,25 +2,15 @@
 
 .page {
   overflow-x: clip;
-  background:
-    radial-gradient(circle at 74% 8%, rgb(var(--signal-rgb) / 0.16), transparent 28rem),
-    linear-gradient(180deg, #0d0d0f 0%, var(--void) 34rem);
+  background: var(--navy-0);
 }
 
+// sections whose own block below doesn't set the container
 .hero,
-.keyBenefit,
-.usage,
-.specs,
 .experience,
-.comparison,
-.voices,
-.hire {
+.voices {
   @include container;
   padding-block: var(--section-y);
-}
-
-.band {
-  border-bottom: 1px solid var(--line);
 }
 
 .hero {
@@ -37,54 +27,30 @@
   }
 }
 
-.identity,
-.eyebrow,
-.caseMeta,
-.objectTop,
-.screenKicker,
-.specTable dt,
-.credentials h3 {
-  @include mono-label;
-}
-
 .identity {
+  @include mono-label;
   margin-bottom: var(--space-5);
   color: var(--fg);
 }
 
-.hero h1,
-.sectionHead h2,
-.copyBlock h2,
-.specs h2,
-.hire h2 {
-  max-width: min(15ch, 100%);
-  font-size: clamp(3rem, 8vw, 7.5rem);
-  line-height: 0.95;
-  letter-spacing: 0;
+.heroCopy {
+  min-width: 0;
+}
+
+.hero h1 {
   color: var(--fg);
   overflow-wrap: normal;
   word-break: normal;
   hyphens: none;
 }
 
-.heroCopy,
-.copyBlock,
-.sectionHead,
-.hireCopy {
-  min-width: 0;
-}
-
-.lede,
-.copyBlock p,
-.sectionHead p,
-.hireCopy p {
+.lede {
   max-width: 58ch;
   color: var(--chrome);
   font-size: var(--fs-lede);
 }
 
-.actions,
-.contactGrid {
+.actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
@@ -99,12 +65,6 @@
     border: 1px solid var(--line-strong);
     color: var(--fg);
     text-decoration: none;
-  }
-
-  a:first-child {
-    background: var(--fg);
-    color: var(--void);
-    border-color: var(--fg);
   }
 }
 
@@ -285,7 +245,7 @@
   padding-block: var(--section-y);
   @include poster-backdrop {
     background:
-      radial-gradient(42rem 24rem at 10% 70%, rgb(var(--violet-rgb) / 0.12), transparent 70%),
+      radial-gradient(42rem 16rem at 10% 50%, rgb(var(--violet-rgb) / 0.12), transparent 70%), // fades inside the band at every width
       radial-gradient(34rem 20rem at 92% 25%, rgb(var(--cyan-rgb) / 0.07), transparent 70%),
       linear-gradient(180deg, var(--navy-1) 0%, var(--navy-0) 100%);
   }
@@ -1065,297 +1025,3 @@
 }
 
 
-.object {
-  position: relative;
-  width: min(72vw, 22rem);
-  aspect-ratio: 0.72;
-  padding: var(--space-5);
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: 22px;
-  background:
-    linear-gradient(145deg, rgb(255 255 255 / 0.16), transparent 38%),
-    linear-gradient(165deg, #f2eee2 0%, #b9b19f 42%, #151517 43%, #050506 100%);
-  box-shadow:
-    0 2rem 7rem rgb(0 0 0 / 0.44),
-    inset 0 0 0 1px rgb(255 255 255 / 0.08);
-  color: #0b0b0d;
-  transform: rotateX(6deg) rotateY(-10deg);
-}
-
-.object::before {
-  content: "";
-  position: absolute;
-  inset: 0.85rem;
-  border: 1px solid rgb(9 9 11 / 0.2);
-  border-radius: 16px;
-  pointer-events: none;
-}
-
-.objectTop {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  color: #111115;
-}
-
-.objectScreen,
-.objectBack {
-  position: absolute;
-  inset: 24% 11% 12%;
-  display: grid;
-  align-content: end;
-  gap: var(--space-2);
-}
-
-.objectScreen strong,
-.objectBack strong {
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-}
-
-.objectScreen small,
-.objectBack small {
-  max-width: 20ch;
-  color: rgb(9 9 11 / 0.72);
-}
-
-.phone {
-  width: min(58vw, 17rem);
-  aspect-ratio: 0.48;
-  border-radius: 34px;
-  background:
-    linear-gradient(145deg, rgb(255 255 255 / 0.13), transparent 42%),
-    linear-gradient(180deg, #19191d, #050506);
-  color: var(--fg);
-
-  .objectTop,
-  .objectScreen small {
-    color: var(--mute);
-  }
-}
-
-.phone .objectScreen,
-.rest .objectScreen {
-  inset: 13% 10% 10%;
-  padding: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: #0d0d10;
-}
-
-.phone .objectScreen strong,
-.rest .objectScreen strong {
-  font-size: clamp(1.7rem, 3vw, 2.8rem);
-}
-
-.back {
-  width: min(58vw, 17rem);
-  aspect-ratio: 0.48;
-  border-radius: 34px;
-  background:
-    radial-gradient(circle at 30% 18%, rgb(var(--signal-rgb) / 0.35), transparent 9rem),
-    linear-gradient(145deg, #1a1a1d, #050506);
-  color: var(--fg);
-}
-
-.back .objectScreen {
-  display: none;
-}
-
-.objectBack {
-  display: none;
-  color: var(--fg);
-}
-
-.back .objectBack {
-  display: grid;
-}
-
-.back .objectBack small,
-.back .objectTop {
-  color: var(--chrome);
-}
-
-.rest {
-  width: min(48vw, 13rem);
-  opacity: 0.45;
-  transform: rotateX(0) rotateY(-18deg) rotateZ(4deg);
-}
-
-.keyBenefit {
-  display: grid;
-  gap: var(--space-7);
-
-  @include bp(lg) {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
-    align-items: end;
-  }
-}
-
-.proofList {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-  padding: 0;
-  list-style: none;
-
-  li {
-    border-top: 1px solid var(--line);
-    padding-top: var(--space-3);
-    color: var(--fg);
-  }
-}
-
-.portrait,
-.hirePortrait {
-  margin: 0;
-  justify-self: center;
-
-  img {
-    width: min(74vw, 26rem);
-    height: auto;
-    filter: grayscale(1) contrast(1.16) drop-shadow(-14px 0 28px rgb(var(--signal-rgb) / 0.25));
-    mask-image: linear-gradient(#000 72%, transparent);
-  }
-}
-
-.sectionHead {
-  display: grid;
-  gap: var(--space-4);
-  margin-bottom: var(--space-7);
-}
-
-.specs {
-  display: grid;
-  gap: var(--space-6);
-
-  @include bp(lg) {
-    grid-template-columns: minmax(0, 0.9fr) minmax(25rem, 1fr);
-    align-items: center;
-  }
-}
-
-.specs h2 {
-  font-size: clamp(3rem, 4.5vw, 3.8rem);
-  max-width: 100%;
-}
-
-.specTable {
-  display: grid;
-  border-top: 1px solid var(--line);
-
-  div {
-    display: grid;
-    grid-template-columns: minmax(7rem, 0.42fr) minmax(0, 1fr);
-    gap: var(--space-4);
-    padding: var(--space-4) 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  dd {
-    margin: 0;
-    color: var(--fg);
-    font-size: clamp(1.1rem, 2vw, 1.55rem);
-    line-height: 1.25;
-  }
-}
-
-.credentials,
-.compareTable,
-.quotes {
-  display: grid;
-  gap: var(--space-4);
-
-  @include bp(md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.credentials {
-  margin-top: var(--space-6);
-
-  div {
-    border-top: 1px solid var(--line);
-    padding-top: var(--space-4);
-  }
-}
-
-.compareWrap {
-  display: grid;
-  gap: var(--space-6);
-  align-items: center;
-
-  @include bp(lg) {
-    grid-template-columns: minmax(0, 1fr) 16rem;
-  }
-}
-
-.compareTable article,
-.quotes figure {
-  margin: 0;
-  padding: var(--space-5);
-  border: 1px solid var(--line);
-  background: rgb(255 255 255 / 0.02);
-}
-
-.compareTable h3 {
-  margin-bottom: var(--space-4);
-  font-size: clamp(1.5rem, 3vw, 3rem);
-}
-
-.compareTable p,
-.quotes blockquote {
-  margin: 0;
-  color: var(--chrome);
-}
-
-.quotes {
-  @include bp(lg) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.quotes figcaption {
-  margin-top: var(--space-5);
-  color: var(--mute);
-  font-size: var(--fs-small);
-}
-
-.hire {
-  display: grid;
-  gap: var(--space-6);
-  align-items: end;
-
-  @include bp(lg) {
-    grid-template-columns: minmax(0, 1fr) 18rem;
-  }
-}
-
-.hirePortrait img {
-  width: min(58vw, 17rem);
-}
-
-.hire > div:last-child .object {
-  width: min(52vw, 15rem);
-}
-
-@media (max-width: 767.98px) {
-  .hero h1,
-  .sectionHead h2,
-  .copyBlock h2,
-  .specs h2,
-  .hire h2 {
-    font-size: clamp(2.45rem, 12vw, 3.05rem);
-  }
-
-  .proofList,
-  .specTable div {
-    grid-template-columns: 1fr;
-  }
-
-  .specObject {
-    justify-self: center;
-  }
-}
