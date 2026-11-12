@@ -14,7 +14,7 @@
     top: -1px;
     height: 1px;
     width: 100%;
-    background: var(--signal);
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
     box-shadow: var(--glow-sm);
     transform: scaleX(0);
     transform-origin: left;
@@ -29,10 +29,15 @@
 
 .label {
   @include mono-label(var(--fs-mono), var(--signal-text));
+  letter-spacing: 0.16em;
 }
 
 .title {
-  @include display(var(--fs-h2));
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--fg);
 }
 
 .hook {

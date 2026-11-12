@@ -2,15 +2,27 @@
 
 .box {
   position: relative;
-  padding: var(--space-4) var(--space-5);
-  background: linear-gradient(90deg, rgb(var(--signal-rgb) / 0.07), transparent 70%), var(--plate);
+  padding: var(--space-5) var(--space-6);
+  background: linear-gradient(90deg, rgb(var(--signal-rgb) / 0.08), transparent 70%), var(--plate);
   border: 1px solid var(--line);
-  border-left: 2px solid var(--signal);
   border-radius: 0 var(--r-sm) var(--r-sm) 0;
+
+  // lit left edge, cyan → violet
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: -1px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cyan), var(--violet));
+    box-shadow: 0 0 10px rgb(var(--cyan-rgb) / 0.45);
+  }
 }
 
 .label {
   @include mono-label(var(--fs-mono-sm), var(--signal-text));
+  letter-spacing: 0.18em;
   margin-bottom: var(--space-2);
 }
 

@@ -1064,15 +1064,6 @@
   }
 }
 
-// Nav (rendered by the root layout) takes the navy tint on the launch home
-// only; case-study pages keep the default near-black nav.
-:global(html):has(.heroBackdrop) {
-  --nav-bg: rgb(5 6 15 / 0.78); // --navy-0 at 78%
-  --nav-border: transparent;
-  // footer continues the contact band's navy-0
-  --footer-bg: var(--navy-0);
-  --footer-border: rgb(255 255 255 / 0.07);
-}
 
 .object {
   position: relative;

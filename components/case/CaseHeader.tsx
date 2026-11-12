@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ui, type CaseStudy } from "@/content/site";
 import Pill from "@/components/ui/Pill";
 import Text from "@/components/ui/Placeholder";
-import VisorBand from "@/components/ui/VisorBand";
 import CaseCta from "./CaseCta";
 import styles from "./CaseHeader.module.scss";
 
@@ -37,7 +36,7 @@ export default function CaseHeader({ study }: { study: CaseStudy }) {
           </div>
         )}
       </div>
-      <VisorBand sweep />
+      <div className={styles.band} aria-hidden="true" />
     </header>
   );
 }

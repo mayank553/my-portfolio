@@ -1,5 +1,39 @@
 @use "mixins" as *;
 
+// Poster mood for case pages. The case components draw their colours from shared
+// tokens, so the article re-points those tokens to the navy / cyan → violet palette.
+.article {
+  --fg: var(--text-on-navy);
+  --chrome: var(--text-on-navy-2);
+  --mute: #949bb6; // labels: ≥ 6:1 on the navy panels
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(var(--cyan-rgb) / 0.4);
+  --plate: rgb(11 16 48 / 0.6);
+  --signal: var(--cyan);
+  --signal-rgb: var(--cyan-rgb);
+  --signal-text: var(--cyan);
+  --glow-sm: 0 0 8px rgb(var(--cyan-rgb) / 0.55);
+
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(48rem 36rem at 92% 4%, rgb(var(--violet-rgb) / 0.14), transparent 70%),
+    radial-gradient(36rem 40rem at 0% 32%, rgb(var(--cyan-rgb) / 0.06), transparent 70%),
+    radial-gradient(40rem 40rem at 100% 70%, rgb(var(--violet-rgb) / 0.08), transparent 70%),
+    var(--navy-0);
+
+  // faint dot grid in the outer margins only
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.5px) 0 0 / 22px 22px;
+    mask-image: linear-gradient(90deg, #000 0%, transparent 12%, transparent 88%, #000 100%);
+  }
+}
+
 .body {
   @include container;
   padding-bottom: var(--space-6);

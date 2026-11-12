@@ -30,7 +30,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const brand = study.slug === "adalattrack" ? ("adalattrack" as const) : undefined;
 
   return (
-    <article>
+    <article className={styles.article}>
       <CaseHeader study={study} />
       <div className={styles.body}>
         {study.blocks.map((block, n) => (

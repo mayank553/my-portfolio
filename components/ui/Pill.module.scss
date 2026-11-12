@@ -14,7 +14,7 @@
 
 .shipped {
   color: var(--fg);
-  border-color: rgb(var(--signal-rgb) / 0.55);
+  border-color: rgb(var(--ember-rgb) / 0.55);
 }
 
 .improvement,
@@ -23,10 +23,11 @@
   color: var(--chrome);
 }
 
+// shipped: the one ember dot, same as the home page case list
 .dot {
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 50%;
-  background: var(--signal);
-  box-shadow: var(--glow-sm);
+  background: var(--ember);
+  box-shadow: 0 0 8px rgb(var(--ember-rgb) / 0.8);
 }
