@@ -280,6 +280,7 @@
     // short lit segment on each top rule
     &::before {
       content: "";
+      pointer-events: none;
       position: absolute;
       top: -1px;
       left: 0;
@@ -514,6 +515,7 @@
     // short cyan dash instead of a bullet
     &::before {
       content: "";
+      pointer-events: none;
       position: absolute;
       left: 0;
       top: 0.78em;
@@ -535,6 +537,7 @@
   // lit segment on the rule, same as the other bands
   &::before {
     content: "";
+    pointer-events: none;
     position: absolute;
     top: -1px;
     left: 0;
@@ -611,6 +614,7 @@
   // large lit quotation mark (decorative)
   &::before {
     content: "\201C" / "";
+    pointer-events: none;
     position: absolute;
     top: clamp(0.5rem, 1vw, 1rem);
     left: clamp(var(--space-5), 3vw, var(--space-7));
@@ -678,6 +682,7 @@
 
   &::after {
     content: "";
+    pointer-events: none;
     position: absolute;
     top: 0;
     left: 6%;
@@ -934,6 +939,7 @@
   // lit segment on the top edge
   &::before {
     content: "";
+    pointer-events: none;
     position: absolute;
     top: -1px;
     left: clamp(var(--space-5), 3vw, var(--space-7));

@@ -1,11 +1,14 @@
 @use "mixins" as *;
 
 // hidden unless html.intro (set by the boot script on a first visit with motion allowed)
+// Decorative only: it never takes input, so a click during the intro reaches the page
+// (the window-level pointerdown listener in Loader.tsx still ends the intro early).
 .loader {
   display: none;
   position: fixed;
   inset: 0;
   z-index: var(--z-loader);
+  pointer-events: none;
   place-items: center;
   background: var(--void);
 

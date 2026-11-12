@@ -10,6 +10,7 @@
   // lit left edge, cyan → violet
   &::before {
     content: "";
+    pointer-events: none;
     position: absolute;
     top: -1px;
     bottom: -1px;
