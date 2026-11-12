@@ -24,10 +24,10 @@ export const meta = {
 // ---------------------------------------------------------------- nav + footer
 
 export const nav: Link[] = [
-  { label: "Work", href: "/#work" },
+  { label: "Usage", href: "/#work" },
+  { label: "Specs", href: "/#specs" },
   { label: "Experience", href: "/#experience" },
-  { label: "Thinking", href: "/#thinking" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Hire", href: "/#contact" },
 ];
 
 export const footer = {
@@ -110,6 +110,79 @@ export const hero = {
   tags: {
     unit: ["Unit MB-07", "Spec → Build"],
     certs: ["PSPO I", "Azure Fundamentals"],
+  },
+};
+
+// ---------------------------------------------------------------- product launch home
+
+export const launch = {
+  hero: {
+    identity: "Mayank Bhardwaj · Senior Business Analyst",
+    headline: "Made for messy requirements. Built to ship.",
+    lede:
+      "I write the spec, build the prototype, and make the trade-offs visible before a team spends two sprints discovering them.",
+    primary: { label: "See usage", href: "#work" },
+    secondary: { label: "Hire Mayank", href: "#contact" },
+  },
+  keyBenefit: {
+    eyebrow: "Key benefit",
+    title: "Writes the spec. Builds the prototype.",
+    body:
+      "A builder BA for teams that need requirements translated into working product shape: PRDs, user stories, flows, APIs, prototypes, and the uncomfortable questions in between.",
+    proof: ["PRDs and epics", "Clickable flows", "Full-stack prototypes", "UAT-ready scenarios"],
+  },
+  usage: {
+    eyebrow: "Usage",
+    title: "Five places the product has been used.",
+    intro: "Each beat is short on purpose. Recruiters skim. Reality, sadly, does not.",
+  },
+  specs: {
+    eyebrow: "Specs",
+    title: "Operational specifications.",
+    rows: [
+      { label: "Output", value: "70+ user stories & PRDs" },
+      { label: "Efficiency", value: "35% less manual work" },
+      { label: "Prioritisation", value: "100+ features prioritised" },
+      { label: "Release quality", value: "up to 98% defect-free releases" },
+      { label: "Power source", value: "chai" },
+      { label: "Known issue", value: "will ask 'why' twice" },
+    ],
+  },
+  experience: {
+    eyebrow: "Experience",
+    title: "Readable in 20 seconds.",
+    lines: [
+      "Engagifii - Senior BA: 70+ specs, Events/Accreditation/Training modules, 35% less manual event work.",
+      "Kapture CX - Solution Consultant: PRDs, user stories, 20+ wireframes and chatbot flows for enterprise clients.",
+      "Crescerance - Senior BA: 100+ feature requests prioritised, 100+ UAT scenarios, up to 98% defect-free releases.",
+      "MeitY - Intern: PRD and requirements for the UMANG Blood Bank feature.",
+    ],
+    education: ["MBA, NMIMS University, Mumbai", "B.Tech, NMIMS University, Mumbai"],
+    certifications: ["PSPO I", "Microsoft Certified: Azure Fundamentals", "Power Query and DAX"],
+  },
+  comparison: {
+    eyebrow: "Comparison",
+    title: "Same document handoff. Different ending.",
+    columns: [
+      {
+        label: "Typical BA",
+        value: "Hands off a document. The team finds the product gaps later.",
+      },
+      {
+        label: "Mayank",
+        value: "Hands off a document and a working prototype. The gaps become visible earlier.",
+      },
+    ],
+  },
+  voices: {
+    eyebrow: "Voices",
+    title: "Things I have said in public.",
+    intro: "Real LinkedIn comments only. No borrowed applause.",
+  },
+  hire: {
+    eyebrow: "Hire",
+    title: "Bring the messy requirement.",
+    body: "I will help turn it into a clear spec, a usable prototype, and fewer surprised engineers.",
   },
 };
 

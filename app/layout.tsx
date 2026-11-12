@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, JetBrains_Mono, Michroma } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { meta } from "@/content/site";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
@@ -7,19 +7,13 @@ import Toast from "@/components/layout/Toast";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Cursor from "@/components/layout/Cursor";
 import Loader from "@/components/layout/Loader";
-import PaletteHost from "@/components/command/PaletteHost";import "@/styles/globals.scss";
+import PaletteHost from "@/components/command/PaletteHost";
+import "@/styles/globals.scss";
 
-const michroma = Michroma({
-  weight: "400",
+const inter = Inter({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-michroma",
-  display: "swap",
-});
-
-const hanken = Hanken_Grotesk({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  variable: "--font-hanken",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -61,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${michroma.variable} ${hanken.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
       <head>
