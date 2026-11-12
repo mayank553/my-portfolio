@@ -142,17 +142,21 @@ export default function LaunchPage() {
         </div>
       </section>
 
-      <section className={`${styles.voices} ${styles.band}`} id="thinking">
-        <div className={styles.sectionHead}>
-          <h2>{thinking.title}</h2>
-        </div>
-        <div className={styles.quotes}>
+      <section className={styles.voices} id="thinking">
+        <h2 className={styles.sectionLabel}>{thinking.title}</h2>
+        <div className={styles.quoteGrid}>
           {thinking.quotes.map((quote) => (
-            <figure key={quote.context}>
+            <figure key={quote.context} className={styles.quote}>
               <blockquote>{quote.text}</blockquote>
               <figcaption>
                 {quote.context}
-                {quote.stat ? ` (${quote.stat})` : ""}
+                {quote.stat && (
+                  <span className={styles.quoteStat}>
+                    <span className="visually-hidden"> (</span>
+                    {quote.stat}
+                    <span className="visually-hidden">)</span>
+                  </span>
+                )}
               </figcaption>
             </figure>
           ))}

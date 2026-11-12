@@ -609,6 +609,97 @@
   }
 }
 
+// ---------------------------------------------------------------- in my own words
+// navy-0 → navy-1 with a violet pool behind the featured quote
+.voices {
+  @include poster-backdrop {
+    background:
+      radial-gradient(40rem 30rem at 22% 55%, rgb(var(--violet-rgb) / 0.13), transparent 70%),
+      radial-gradient(28rem 24rem at 90% 20%, rgb(var(--cyan-rgb) / 0.06), transparent 70%),
+      linear-gradient(180deg, var(--navy-0) 0%, var(--navy-1) 100%);
+  }
+  @include margin-dots;
+
+  .sectionLabel {
+    margin-bottom: var(--space-7);
+  }
+}
+
+.quoteGrid {
+  display: grid;
+  gap: var(--space-4);
+
+  @include bp(lg) {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+}
+
+.quote {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-5);
+  margin: 0;
+  padding: clamp(var(--space-5), 3vw, var(--space-7));
+  padding-top: clamp(3.25rem, 4vw, 4.25rem);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background:
+    linear-gradient(160deg, rgb(var(--cyan-rgb) / 0.05), transparent 40%),
+    rgb(11 16 48 / 0.55);
+
+  // large lit quotation mark (decorative)
+  &::before {
+    content: "\201C" / "";
+    position: absolute;
+    top: clamp(0.5rem, 1vw, 1rem);
+    left: clamp(var(--space-5), 3vw, var(--space-7));
+    // serif glyph: Inter's quote mark reads as two slanted bars at this size
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 5rem;
+    font-weight: 400;
+    line-height: 1;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.6;
+  }
+
+  blockquote {
+    margin: 0;
+    color: var(--text-on-navy);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+
+  figcaption {
+    display: grid;
+    gap: var(--space-1);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    color: var(--text-on-navy-2);
+    font-size: var(--fs-small);
+  }
+
+  // featured: the long first quote spans both rows on desktop, set larger
+  @include bp(lg) {
+    &:first-child {
+      grid-row: span 2;
+
+      blockquote {
+        font-size: clamp(1.2rem, 0.9rem + 0.6vw, 1.45rem);
+        line-height: 1.55;
+      }
+    }
+  }
+}
+
+.quoteStat {
+  @include mono-label(var(--fs-mono), var(--cyan));
+  letter-spacing: 0.16em;
+}
+
 // ---------------------------------------------------------------- case studies
 // navy-0 throughout, violet pool on the right behind a few vertical light bars
 .work {
