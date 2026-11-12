@@ -4,12 +4,14 @@
   position: fixed;
   top: 0;
   left: 0;
+  display: none;
   z-index: var(--z-cursor);
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--dur) linear;
 
   &[data-visible="true"] {
+    display: block;
     opacity: 1;
   }
 

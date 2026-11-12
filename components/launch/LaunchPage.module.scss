@@ -1,6 +1,7 @@
 @use "@/styles/mixins" as *;
 
 .page {
+  overflow-x: clip;
   background:
     radial-gradient(circle at 74% 8%, rgb(var(--signal-rgb) / 0.16), transparent 28rem),
     linear-gradient(180deg, #0d0d0f 0%, var(--void) 34rem);
@@ -41,7 +42,6 @@
 .objectTop,
 .screenKicker,
 .specTable dt,
-.timeline,
 .credentials h3 {
   @include mono-label;
 }
@@ -56,11 +56,21 @@
 .copyBlock h2,
 .specs h2,
 .hire h2 {
-  max-width: 12ch;
+  max-width: min(15ch, 100%);
   font-size: clamp(3rem, 8vw, 7.5rem);
   line-height: 0.95;
   letter-spacing: 0;
   color: var(--fg);
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.heroCopy,
+.copyBlock,
+.sectionHead,
+.hireCopy {
+  min-width: 0;
 }
 
 .lede,
@@ -353,6 +363,11 @@
   }
 }
 
+.specs h2 {
+  font-size: clamp(3rem, 4.5vw, 3.8rem);
+  max-width: 100%;
+}
+
 .specTable {
   display: grid;
   border-top: 1px solid var(--line);
@@ -383,6 +398,8 @@
     padding: var(--space-4) 0;
     border-top: 1px solid var(--line);
     color: var(--chrome);
+    font-size: var(--fs-small);
+    line-height: 1.45;
   }
 }
 
@@ -461,13 +478,17 @@
   width: min(58vw, 17rem);
 }
 
+.hire > div:last-child .object {
+  width: min(52vw, 15rem);
+}
+
 @media (max-width: 767.98px) {
   .hero h1,
   .sectionHead h2,
   .copyBlock h2,
   .specs h2,
   .hire h2 {
-    font-size: clamp(2.7rem, 15vw, 4.4rem);
+    font-size: clamp(2.45rem, 12vw, 3.05rem);
   }
 
   .proofList,
