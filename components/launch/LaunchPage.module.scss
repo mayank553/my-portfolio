@@ -197,24 +197,27 @@
   }
 }
 
+// The headline is a full sentence: sentence case, tight tracking, balanced lines.
+// Budget: ≤ 3 lines at 1440, ≤ 5 lines at 390. Wide-spaced caps are for short labels only.
 .hero .heroCopy h1 {
-  max-width: 16ch;
-  font-size: clamp(1.9rem, 8.2vw, 2.6rem);
+  max-width: 26ch;
+  font-size: clamp(1.7rem, 7.6vw, 2.1rem);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: linear-gradient(180deg, #ffffff 0%, #e2e6f3 45%, #9aa3c4 100%);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e6f3 55%, #aab2d0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 
   @include bp(md) {
-    font-size: clamp(2.4rem, 5.2vw, 3.6rem);
+    font-size: clamp(2.3rem, 4.6vw, 2.9rem);
   }
 
   @include bp(lg) {
-    font-size: clamp(2.6rem, 4.3vw, 4.4rem);
+    max-width: none; // the copy column sets the measure here
+    font-size: clamp(2.3rem, 3vw, 2.9rem);
   }
 }
 
